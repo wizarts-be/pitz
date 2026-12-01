@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PITZ (v2) - ambachtelijk roomijs uit Stekene</title>
+<meta name="description" content="Ambachtelijk roomijs uit Stekene. Volg de ijskar live, reserveer een ijskar voor je feest of bestel online.">
+<meta name="theme-color" content="#C8221F">
+<!-- Preview: niet indexeren zolang de voorbeeldbeelden erop staan. Weghalen bij livegang. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/logo/oud/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/logo/oud/favicon-180.png">
+<link rel="preload" href="../assets/fonts/Archivo-variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/img/hero-schep.jpg" as="image">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=16">
+<link rel="stylesheet" href="../assets/css/style.css?v=16">
+<link rel="stylesheet" href="../assets/css/v2-oud-logo.css?v=1">
+<script src="../assets/js/site.js?v=16" defer></script>
+<script src="../assets/js/smaken.js?v=16" defer></script>
+<script src="../assets/js/kaart.js?v=16" defer></script>
+<!-- PREVIEW A/B: weghalen bij livegang -->
+<link rel="stylesheet" href="../assets/css/preview-ab.css?v=1">
+<script src="../assets/js/preview-ab.js?v=1" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<!-- ============ NAVIGATIE: zwevende pil ============ -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" aria-label="PITZ, naar boven">
+    <img class="badge" src="../assets/logo/oud/pitz-badge.png" alt="" width="428" height="428">
+  </a>
+  <div class="nav-right">
+    <nav class="nav-links" aria-label="Hoofdmenu">
+      <a href="#smaken">Smaken</a>
+      <a href="#ijskar">IJskar live</a>
+      <a href="#feest">Feesten</a>
+      <a href="#verhaal">Ons verhaal</a>
+      <a href="#contact">Contact</a>
+      <span class="nav-dot" aria-hidden="true"></span>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-call" href="tel:+3237892838" aria-label="Bel ons op 03 789 28 38"><span class="nav-call-n">03 789 28 38</span><span class="nav-call-s">Bel ons</span></a>
+      <a class="btn nav-shop" href="https://pitz-ijs.be/online-ijs-bestellen/">Bestel online</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu openen">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobiel menu: rood vlak, grote letters -->
+<div class="menu" id="menu" hidden>
+  <nav class="menu-links" aria-label="Menu">
+    <a href="#smaken">Smaken</a>
+    <a href="#ijskar">IJskar live</a>
+    <a href="#feest">Feesten</a>
+    <a href="#verhaal">Ons verhaal</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn inv" href="https://pitz-ijs.be/online-ijs-bestellen/">Bestel online</a>
+    <a class="link" href="tel:+3237892838">Bel 03 789 28 38</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-t">
+    <div class="hero-pic reveal in">
+      <img class="cover" src="../assets/img/hero-schep.jpg" alt="Een bol roomijs op een ijsschep" fetchpriority="high">
+      <img class="pic-word badge-hero" src="../assets/logo/oud/pitz-badge.png" alt="" aria-hidden="true" width="428" height="428">
+    </div>
+
+    <div class="hero-txt">
+      <h1 class="l hero-h" id="hero-t"><span class="word">Vers gedraaid</span><br><span class="word later">in Stekene.</span></h1>
+      <p class="hero-sub">Ambachtelijk roomijs, elke dag vers gemaakt volgens het traditionele recept.</p>
+
+      <div class="actions hero-cta">
+        <a class="btn" href="https://pitz-ijs.be/online-ijs-bestellen/">Bestel online</a>
+        <a class="link" href="tel:+3237892838">Bel 03 789 28 38</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VERS GEDRAAID (ontwerp designer) ============ -->
+  <section class="red" aria-label="Vers gedraaid">
+    <div class="txt">
+      <p class="s w-340">Schepijs, ijstaarten en frisco's maken we zelf, in ons atelier in Stekene.</p>
+      <div class="stack">
+        <h2 class="l rise">Elke dag<br>vers gedraaid.</h2>
+        <a class="btn inv" href="#verhaal">Ontdek ons verhaal</a>
+      </div>
+    </div>
+    <div class="pic frame reveal para"><img class="cover" src="../assets/img/machine.jpg" alt="Vers roomijs komt uit de ijsmachine boven een bak hoorntjes" loading="lazy"></div>
+  </section>
+
+  <!-- ============ SMAKEN: marquee ============ -->
+  <section class="smaken band" id="smaken" aria-labelledby="smaken-t">
+    <div class="smaken-head wrap">
+      <div class="stack-sm">
+        <h2 class="l rise" id="smaken-t">23 smaken.</h2>
+        <p class="s base w-380">Twintig smaken roomijs en drie sorbets. In de winkel, aan de ijskar of online in potten.</p>
+      </div>
+      <a class="btn" href="https://pitz-ijs.be/categorie/dozen-schepijs/">Bestel potten schepijs</a>
+    </div>
+    <div class="marquee" id="marquee" tabindex="0" role="region" aria-label="Alle smaken. Sleep, swipe of gebruik de pijltjestoetsen.">
+      <ul class="marquee-track" id="smaaklijst" role="list"></ul>
+    </div>
+  </section>
+
+  <!-- ============ USP: verhaal met beeld in de zin ============ -->
+  <section class="usp band" aria-labelledby="usp-t">
+    <div class="wrap usp-in">
+      <h2 class="l usp-h rise" id="usp-t">
+        Sinds 1995 vers gedraaid
+        <span class="inl pop"><img src="../assets/img/machine.jpg" alt="" loading="lazy"></span>
+        met echte vanille
+        <span class="inl inl-bol pop"><img src="../assets/img/smaken/vanille.webp" alt="" loading="lazy"></span>
+        en
+        <span class="inl pop"><img src="../assets/img/framboos.jpg" alt="" loading="lazy"></span>
+        fruit van de veiling.
+      </h2>
+
+      <div class="usp-row">
+        <ul class="feiten" role="list">
+          <li class="rise"><span class="num" data-count="23">23</span><span class="s">smaken roomijs<br>en sorbet</span></li>
+          <li class="rise d1"><span class="num" data-count="6">6</span><span class="s">ijskarren<br>in het Waasland</span></li>
+          <li class="rise d2"><span class="num">24/7</span><span class="s">ijsautomaat<br>aan de winkel</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IJSKAR LIVE ============ -->
+  <section class="ijskar tone" id="ijskar" aria-labelledby="ijskar-t">
+    <div class="wrap ijskar-head">
+      <div class="stack-sm">
+        <h2 class="l rise" id="ijskar-t">Waar is de ijskar nu?</h2>
+        <p class="s base w-420 rise d1">Van maart tot september rijden onze ijskarren elke dag uit bij mooi weer. Tik op een ijskar en bel of stuur de chauffeur meteen een bericht.</p>
+      </div>
+      <a class="btn rise d2" href="tel:+3237892838">Bel 03 789 28 38</a>
+    </div>
+
+    <div class="kaart-live reveal" id="kaart-live">
+      <!-- Voorbeeldkaart die meteen zichtbaar is. Wordt vervangen zodra de live kaart laadt. -->
+      <iframe class="gmap" title="Kaart van Stekene en omgeving" src="https://maps.google.com/maps?ll=51.2,4.05&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div id="map" aria-label="Live kaart met de posities van de ijskarren"></div>
+      <!-- buiten het seizoen (oktober t/m februari) zichtbaar, zie kaart.js -->
+      <div class="kaart-seizoen" id="kaart-seizoen" hidden>
+        <p class="m">De ijskarren rusten even.</p>
+        <p class="s base">Van maart tot september rijden we weer bij jou langs. Tot dan vind je ons ijs online en aan de ijsautomaat in Stekene, 24/7.</p>
+        <div class="actions">
+          <a class="btn" href="https://pitz-ijs.be/online-ijs-bestellen/">Bestel online</a>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Bettestraat+12+9190+Stekene">Route naar de automaat</a>
+        </div>
+      </div>
+      <p class="kaart-chip" id="kaart-chip" hidden>Voorbeeldkaart. De live posities verschijnen op pitz-ijs.be.</p>
+    </div>
+  </section>
+
+  <!-- ============ GOED OM TE WETEN ============ -->
+  <section class="weten band" aria-labelledby="weten-t">
+    <div class="wrap weten-in">
+      <h2 class="l rise" id="weten-t">Goed om<br>te weten.</h2>
+      <dl class="info">
+        <div class="rise"><dt>Betalen</dt><dd>Cash of Bancontact, aan elke ijskar.</dd></div>
+        <div class="rise d1"><dt>Ook aan boord</dt><dd>Vers fruit, warme chocoladesaus en warme kriekjes.</dd></div>
+        <div class="rise d2"><dt>Je hoort ons</dt><dd>Aan het Edelweiss-deuntje, zeven dagen op zeven bij mooi weer.</dd></div>
+        <div class="rise d3"><dt>Na 22 uur</dt><dd>Muziek uit, uit respect voor de nachtrust. Tegenhouden mag nog altijd.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ FEEST ============ -->
+  <section class="feest" id="feest" aria-labelledby="feest-t">
+    <div class="feest-txt">
+      <h2 class="l rise" id="feest-t">Een ijskar<br>op je feest?</h2>
+      <p class="s base">Trouw, communie, verjaardag of bedrijfsfeest: onze ijskarren rijden ook naar jou. Reserveren kan voor feesten van 1 maart tot 30 september, tot een dag op voorhand.</p>
+      <div class="actions">
+        <a class="btn" href="https://pitz-ijs.be/ijskar-op-locatie-feesten#ijskar-huren">Reserveer voor je feest</a>
+        <a class="link" href="https://pitz-ijs.be/wp-content/uploads/2026/02/Prijzen-Pitz-ijswagens-2026.pdf">Prijslijst 2026</a>
+      </div>
+    </div>
+    <div class="feest-pic frame reveal para"><img class="cover" src="../assets/img/bekertjes.jpg" alt="Zes bolletjes ijs in witte bekertjes" loading="lazy"></div>
+  </section>
+
+  <!-- ============ KOEN & ILSE (ontwerp designer) ============ -->
+  <section class="verhaal" id="verhaal" aria-labelledby="verhaal-t">
+    <div class="verhaal-pic frame reveal para"><img class="cover" src="../assets/img/choco-lepel.jpg" alt="Koen werkt met gesmolten chocolade in het atelier" loading="lazy"></div>
+    <div class="verhaal-txt">
+      <h2 class="xl rise" id="verhaal-t">Koen<br>&amp; Ilse</h2>
+      <div class="stack tight">
+        <p class="s base rise d1">In 1995 namen we de zaak van IJs Monique over, met één ijskar. Vandaag maken we schepijs, ijstaarten, ijsgebakjes en frisco's, allemaal vers in eigen huis in Stekene.</p>
+        <div class="actions rise d2">
+          <a class="btn" href="https://pitz-ijs.be/ambachtelijk-ijs/ijstaart-bestellen/">Stel je ijstaart samen</a>
+          <a class="link" href="#smaken">Bekijk de smaken</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 24/7 (ontwerp designer) ============ -->
+  <section class="red" aria-label="IJsautomaat 24/7">
+    <div class="txt">
+      <p class="s w-340">Ook als de winkel dicht is: aan onze ijsautomaat in Stekene vind je potjes ijs, Jummie Jars en huisgemaakte frisco's.</p>
+      <div class="stack">
+        <span class="xl rise">24/7</span>
+        <a class="btn inv" href="https://www.google.com/maps/search/?api=1&amp;query=Bettestraat+12+9190+Stekene">Route naar de winkel</a>
+      </div>
+    </div>
+    <div class="pic frame reveal para"><img class="cover" src="../assets/img/automaat.jpg" alt="De ijsautomaat aan de winkel in warm daglicht" loading="lazy"></div>
+  </section>
+</main>
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <h2 class="l rise">Tot snel<br>in Stekene.</h2>
+      <div class="actions">
+        <a class="btn" href="tel:+3237892838">Bel 03 789 28 38</a>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Bettestraat+12+9190+Stekene">Route naar de winkel</a>
+      </div>
+    </div>
+
+    <div class="foot-info">
+      <div>
+        <p class="s label">Winkel &amp; ijsautomaat</p>
+        <p class="s">Bettestraat 12<br>9190 Stekene</p>
+      </div>
+      <div>
+        <p class="s label">Openingsuren</p>
+        <p class="s">Wo-vr 10-12u en 13u30-18u<br>Za 10-17u<br>Automaat 24/7</p>
+      </div>
+      <div>
+        <p class="s label">Contact</p>
+        <p class="s"><a href="tel:+3237892838">03 789 28 38</a><br><a href="mailto:info@pitzijs.be">info@pitzijs.be</a></p>
+      </div>
+      <div>
+        <p class="s label">Volg ons</p>
+        <p class="s"><a href="https://www.instagram.com/pitzijs/">Instagram</a><br><a href="https://www.facebook.com/pitzijs/">Facebook</a></p>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <img class="foot-mark badge-foot" src="../assets/logo/oud/pitz-badge.png" alt="PITZ ijs, ambachtelijk roomijs" width="428" height="428" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+<!-- Mobiel: bellen en ijskar altijd binnen duimbereik -->
+<div class="mbar" id="mbar">
+  <a class="btn" href="tel:+3237892838">Bel ons</a>
+  <a class="link" href="#ijskar">Volg de ijskar</a>
+</div>
+
+</body>
+</html>

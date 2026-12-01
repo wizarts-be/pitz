@@ -62,3 +62,17 @@ voorbeeldbeelden op staan: de meta-tag `robots` in index.html weghalen bij liveg
 - Feestnummer 03 789 28 39 vs. algemeen 03 789 28 38 nakijken (site gebruikt nu overal 28 38).
 - Mail `info@pitzijs.be` vs. domein `pitz-ijs.be` nakijken.
 - Winkel (Bettestraat 12) en atelier (Kleine Akker): twee adressen, nu enkel de winkel vermeld.
+
+## Versie 2: oud logo
+`v2/index.html` = dezelfde one-pager, maar met het oude ronde logo (zwarte badge uit
+`../PITZ-huisstijl/logo/oud/`). Gebruikt dezelfde assets als v1, plus
+`assets/css/v2-oud-logo.css` en `assets/logo/oud/` (badge + favicons).
+Lokaal: http://127.0.0.1:8765/v2/ - online: https://wizarts-be.github.io/pitz/v2/
+Let op: wijzigingen aan `index.html` ook in `v2/index.html` doorvoeren.
+Het oude logo is enkel een PNG van 436px: max. ~214px breed tonen (scherp op retina).
+Voor groter of drukwerk is een vectorbestand (SVG/AI) van het oude logo nodig.
+
+### A/B-schakelaar (preview)
+Op beide versies staat linksonder een knop "Versie A / B" (`assets/js/preview-ab.js` +
+`assets/css/preview-ab.css`). Bij livegang: die twee regels onder `<!-- PREVIEW A/B -->`
+uit index.html halen en de niet-gekozen versie verwijderen.

@@ -4,6 +4,8 @@
    Verticaal scrollen van de pagina blijft gewoon werken (touch-action: pan-y).
    Bij "minder beweging" loopt hij niet vanzelf. */
 (() => {
+  // pad naar de bolletjes, relatief aan dit script (werkt ook vanuit /v2/)
+  const IMG = new URL('../img/smaken/', document.currentScript.src).href;
   const box = document.getElementById('marquee');
   const track = document.getElementById('smaaklijst');
   if (!box || !track) return;
@@ -37,7 +39,7 @@
 
   const item = ([f, n, k], clone) =>
     `<li class="scoop"${clone ? ' aria-hidden="true"' : ''}>
-      <div class="ball"><span class="shade"></span><img src="assets/img/smaken/${f}.webp" alt="" width="440" height="440" loading="${clone ? 'lazy' : 'eager'}" decoding="async" draggable="false"></div>
+      <div class="ball"><span class="shade"></span><img src="${IMG}${f}.webp" alt="" width="440" height="440" loading="${clone ? 'lazy' : 'eager'}" decoding="async" draggable="false"></div>
       <div><div class="name">${n}</div><div class="kind">${k}</div></div>
     </li>`;
 
