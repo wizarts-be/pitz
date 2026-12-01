@@ -1,25 +1,49 @@
-# PITZ — website
+# PITZ - website (one-pager)
 
-Statische site (HTML/CSS/JS), omgezet uit het ontwerp in `../PITZ-huisstijl/website/`.
+Statische site (HTML/CSS/JS). Vertrokken van het ontwerp in `../PITZ-huisstijl/website/`,
+herwerkt tot één pagina volgens de briefing: rust van Tartiste + donkere uitstraling van Lucciano's.
 
 ```
-index.html        home
-ijskar.html       ijskar aan huis (routes, kaart, zoeken)
-atelier.html      het atelier
-assets/css/tokens.css   huisstijlvariabelen + lokaal lettertype (Archivo)
-assets/css/style.css    alle opmaak (geen inline styles meer)
-assets/js/site.js       gedeeld: inschuiven, cijfers optellen
-assets/js/smaken.js     smakenraster (lijst met 23 smaken)
-assets/js/routes.js     kaart, gemeenten, zoekfunctie (ijskarren = voorbeeld, niet live)
+index.html               de one-pager
+assets/css/tokens.css    huisstijlvariabelen + lokaal lettertype (Archivo) + donkere tinten
+assets/css/style.css     alle opmaak
+assets/js/site.js        inschuiven, cijfers, mobiel menu, actieve navlink, mobiele belbalk
+assets/js/smaken.js      smaken-marquee (loopt zelf, swipen/slepen/scrollen kan ook)
+assets/js/kaart.js       laadt de bestaande live ijskarkaart (map-pitz-ijs.vercel.app) + fallback
+assets/icons/sprite.svg  Phosphor Icons (MIT)
 assets/img, logo, fonts
 ```
 
-Lokaal bekijken: `python3 -m http.server` in deze map, dan http://localhost:8000.
+## Volgorde op de pagina
+1. Nav: zwevende pil (links, telefoonnummer, Bestel online); mobiel: rood menu over het hele scherm
+2. Hero: foto links, wit rechts, groot PITZ-woordmerk onderaan; enkel "Bestel online" en "Bel ons"
+3. Elke dag vers gedraaid (ontwerp designer)
+4. 23 smaken: marquee (zelf lopend, sleep/swipe/trackpad/pijltjes)
+5. USP: zin met beelden erin + draaiende stempel + 3 cijfers
+6. Waar is de ijskar nu? kaart meteen zichtbaar + weetjes
+7. Een ijskar op je feest? (donker vlak)
+8. Koen & Ilse (ontwerp designer)
+9. 24/7 ijsautomaat (ontwerp designer)
+10. Footer: contact, openingsuren, adres
 
-## Open punten (uit het ontwerp)
-- Alle foto's en bolletjes zijn voorbeeldbeelden: niet online zetten.
-- Feestnummer 03 789 28 39 vs. algemeen 03 789 28 38 nakijken.
+Webshop, reservatie en prijslijst linken naar de bestaande pagina's op pitz-ijs.be.
+
+## Lokaal bekijken
+`python3 -m http.server 8765 --bind 127.0.0.1` en open http://127.0.0.1:8765
+(niet `localhost`: dan schakelt het kaartscript naar zijn ontwikkel-API).
+
+## Live kaart
+Er staat meteen een Google Maps-kaart van de regio (warm gefilterd). Daarachter laadt de
+live kaart van pitz-ijs.be en die vervangt de Google-kaart zodra ze getekend is.
+De API achter de live kaart laat enkel `https://pitz-ijs.be` toe (CORS): lokaal en op
+staging blijft de Google-kaart staan met een labeltje. Let op: de Google-embed zet cookies
+van Google, dus opnemen in de cookiebanner/privacyverklaring. Voor een staging-domein moet de beheerder van map-pitz-ijs.vercel.app
+dat domein toevoegen.
+
+## Open punten
+- Alle foto's en bolletjes zijn voorbeeldbeelden: niet online zetten. De bolletjes in
+  assets/img/smaken zijn opgekuist (schep weg, bijgesneden, 440px WebP); originelen in PITZ-huisstijl/.
+- Aantal smaken: webshop = 20 roomijs + 3 sorbet = 23. Nakijken of winkel/ijskar er meer heeft.
+- Feestnummer 03 789 28 39 vs. algemeen 03 789 28 38 nakijken (site gebruikt nu overal 28 38).
 - Mail `info@pitzijs.be` vs. domein `pitz-ijs.be` nakijken.
-- "25 jaar ijsmaker" klopt niet met "sinds 1995" (= 31 jaar in 2026).
-- Winkel (Bettestraat 12) en atelier (Kleine Akker): twee adressen, nergens uitgelegd.
-- Kaart op ijskar.html toont geen echte posities.
+- Winkel (Bettestraat 12) en atelier (Kleine Akker): twee adressen, nu enkel de winkel vermeld.

@@ -19,7 +19,11 @@
   --pitz-papier: #EFEBE4;      /* standaard achtergrond */
   --pitz-creme: #F6F1EA;       /* tekst op rood, kaarten, invoervelden */
   --pitz-zand: #E6DED2;        /* zachte band om een blok af te zetten */
-  --pitz-weg: #EADFD0;         /* routes op de kaart */
+  /* Donkere tinten (briefing: donkere uitstraling à la Lucciano's). Afgeleid van diep rood,
+     dus geen zwart. Enkel voor nav, hero, USP-banner en footer. */
+  --pitz-nacht: #2B0D0C;       /* donkere basis */
+  --pitz-nacht-2: #3F1613;     /* vlak op nacht (actieknoppen) */
+  --pitz-creme-zacht: rgba(246, 241, 234, .74); /* secundaire tekst op nacht */
 
   /* Typografie */
   --pitz-font: "Archivo", system-ui, sans-serif;
