@@ -7,13 +7,20 @@ PITZ.canObserve = 'IntersectionObserver' in window;
   const { reduce, canObserve } = PITZ;
 
   /* ---- tekst en beeld schuiven zacht in ---- */
-  const els = document.querySelectorAll('.rise, .zoom');
+  // .reveal heeft clip-path: inset(100%), waardoor de observer het element zelf als
+  // onzichtbaar ziet. Daarom kijken we naar de ouder en zetten we .in op de foto.
+  const reveals = [...document.querySelectorAll('.reveal:not(.in)')];
+  const els = [...document.querySelectorAll('.rise'), ...reveals.map((r) => r.parentElement)];
   if (reduce || !canObserve) {
     els.forEach((el) => el.classList.add('in'));
+    reveals.forEach((r) => r.classList.add('in'));
   } else {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        reveals.forEach((r) => { if (r.parentElement === e.target) r.classList.add('in'); });
+        io.unobserve(e.target);
       });
     }, { threshold: 0.15 });
     els.forEach((el) => io.observe(el));
@@ -76,12 +83,38 @@ PITZ.canObserve = 'IntersectionObserver' in window;
       if (e.isIntersecting) {
         links.forEach((l) => l.removeAttribute('aria-current'));
         a.setAttribute('aria-current', 'true');
+        if (PITZ.onActive) PITZ.onActive();
       } else if (a.hasAttribute('aria-current')) {
         a.removeAttribute('aria-current');
+        if (PITZ.onActive) PITZ.onActive();
       }
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   byId.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+
+  /* ---- nav: crème balk zodra de hero voorbij is ---- */
+  const nav = document.getElementById('nav');
+  const heroEl = document.querySelector('.hero');
+  if (nav && heroEl) {
+    new IntersectionObserver(([e]) => nav.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(heroEl);
+  }
+
+  /* ---- nav: bolletje schuift naar de link waar je over gaat, anders naar de actieve ---- */
+  const dot = document.querySelector('.nav-dot');
+  const navLinks = document.querySelector('.nav-links');
+  if (dot && navLinks) {
+    const moveTo = (a) => {
+      if (!a) { dot.classList.remove('on'); return; }
+      dot.style.setProperty('--x', (a.offsetLeft + a.offsetWidth / 2 - 4) + 'px');
+      dot.classList.add('on');
+    };
+    const current = () => navLinks.querySelector('a[aria-current]');
+    navLinks.addEventListener('pointerover', (e) => { const a = e.target.closest('a'); if (a) moveTo(a); });
+    navLinks.addEventListener('pointerleave', () => moveTo(current()));
+    navLinks.addEventListener('focusin', (e) => moveTo(e.target.closest('a')));
+    navLinks.addEventListener('focusout', () => moveTo(current()));
+    PITZ.onActive = () => { if (!navLinks.matches(':hover')) moveTo(current()); };
+  }
 
   /* ---- mobiele belbalk: verschijnt zodra de hero uit beeld is ---- */
   const mbar = document.getElementById('mbar');

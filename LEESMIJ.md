@@ -1,30 +1,35 @@
 # PITZ - website (one-pager)
 
 Statische site (HTML/CSS/JS). Vertrokken van het ontwerp in `../PITZ-huisstijl/website/`,
-herwerkt tot één pagina volgens de briefing: rust van Tartiste + donkere uitstraling van Lucciano's.
+herwerkt tot één pagina. Alles volgt 100% de huisstijlgids (`../PITZ-huisstijl/design-system/`):
+geen zwart of donkere vlakken, Archivo zoals in de gids, enkel rode en crème knoppen.
 
 ```
 index.html               de one-pager
-assets/css/tokens.css    huisstijlvariabelen + lokaal lettertype (Archivo) + donkere tinten
+assets/css/tokens.css    huisstijlvariabelen + lokaal lettertype (Archivo)
 assets/css/style.css     alle opmaak
 assets/js/site.js        inschuiven, cijfers, mobiel menu, actieve navlink, mobiele belbalk
 assets/js/smaken.js      smaken-marquee (loopt zelf, swipen/slepen/scrollen kan ook)
 assets/js/kaart.js       laadt de bestaande live ijskarkaart (map-pitz-ijs.vercel.app) + fallback
-assets/icons/sprite.svg  Phosphor Icons (MIT)
 assets/img, logo, fonts
 ```
 
 ## Volgorde op de pagina
-1. Nav: zwevende pil (links, telefoonnummer, Bestel online); mobiel: rood menu over het hele scherm
-2. Hero: foto links, wit rechts, groot PITZ-woordmerk onderaan; enkel "Bestel online" en "Bel ons"
+1. Nav: volgt de gesplitste hero (crème logo op de foto, rode links op crème); rood bolletje
+   schuift mee onder de link; voorbij de hero een crème balk. Mobiel: rood menu over het hele scherm
+2. Hero: foto (zwart, zonder overlay) met crème logo, crème vlak met titel, "Bestel online" + "Bel 03 789 28 38"
 3. Elke dag vers gedraaid (ontwerp designer)
 4. 23 smaken: marquee (zelf lopend, sleep/swipe/trackpad/pijltjes)
-5. USP: zin met beelden erin + draaiende stempel + 3 cijfers
-6. Waar is de ijskar nu? kaart meteen zichtbaar + weetjes
-7. Een ijskar op je feest? (donker vlak)
-8. Koen & Ilse (ontwerp designer)
-9. 24/7 ijsautomaat (ontwerp designer)
-10. Footer: contact, openingsuren, adres
+5. USP: zin met beelden erin + 3 cijfers
+6. Waar is de ijskar nu? kop + belknop, kaart tegen de rand
+7. Goed om te weten: betalen, aan boord, deuntje, na 22 uur
+8. Een ijskar op je feest? (crème, foto tegen de rand)
+9. Koen & Ilse (foto groot tegen de rand)
+10. 24/7 ijsautomaat (ontwerp designer)
+11. Footer: rood op papier, contact, openingsuren, adres, woordmerk
+
+Beweging: tekst schuift in, foto's onthullen met een wipe, lichte parallax op grote foto's
+(enkel in browsers met scroll-animaties), cijfers tellen op. Alles stil bij "minder beweging".
 
 Webshop, reservatie en prijslijst linken naar de bestaande pagina's op pitz-ijs.be.
 
