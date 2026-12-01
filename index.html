@@ -6,15 +6,17 @@
 <title>PITZ - ambachtelijk roomijs uit Stekene</title>
 <meta name="description" content="Ambachtelijk roomijs uit Stekene. Volg de ijskar live, reserveer een ijskar voor je feest of bestel online.">
 <meta name="theme-color" content="#C8221F">
+<!-- Preview: niet indexeren zolang de voorbeeldbeelden erop staan. Weghalen bij livegang. -->
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/logo/favicon-180.png">
 <link rel="preload" href="assets/fonts/Archivo-variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/img/hero-schep.jpg" as="image">
-<link rel="stylesheet" href="assets/css/tokens.css?v=13">
-<link rel="stylesheet" href="assets/css/style.css?v=13">
-<script src="assets/js/site.js?v=13" defer></script>
-<script src="assets/js/smaken.js?v=13" defer></script>
-<script src="assets/js/kaart.js?v=13" defer></script>
+<link rel="stylesheet" href="assets/css/tokens.css?v=15">
+<link rel="stylesheet" href="assets/css/style.css?v=15">
+<script src="assets/js/site.js?v=15" defer></script>
+<script src="assets/js/smaken.js?v=15" defer></script>
+<script src="assets/js/kaart.js?v=15" defer></script>
 </head>
 <body>
 
@@ -134,7 +136,7 @@
     <div class="wrap ijskar-head">
       <div class="stack-sm">
         <h2 class="l rise" id="ijskar-t">Waar is de ijskar nu?</h2>
-        <p class="s base w-420 rise d1">Tik op een ijskar en bel of stuur de chauffeur meteen een bericht. Meestal staan we binnen het halfuur in je straat.</p>
+        <p class="s base w-420 rise d1">Van maart tot september rijden onze ijskarren elke dag uit bij mooi weer. Tik op een ijskar en bel of stuur de chauffeur meteen een bericht.</p>
       </div>
       <a class="btn rise d2" href="tel:+3237892838">Bel 03 789 28 38</a>
     </div>
@@ -143,6 +145,15 @@
       <!-- Voorbeeldkaart die meteen zichtbaar is. Wordt vervangen zodra de live kaart laadt. -->
       <iframe class="gmap" title="Kaart van Stekene en omgeving" src="https://maps.google.com/maps?ll=51.2,4.05&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <div id="map" aria-label="Live kaart met de posities van de ijskarren"></div>
+      <!-- buiten het seizoen (oktober t/m februari) zichtbaar, zie kaart.js -->
+      <div class="kaart-seizoen" id="kaart-seizoen" hidden>
+        <p class="m">De ijskarren rusten even.</p>
+        <p class="s base">Van maart tot september rijden we weer bij jou langs. Tot dan vind je ons ijs online en aan de ijsautomaat in Stekene, 24/7.</p>
+        <div class="actions">
+          <a class="btn" href="https://pitz-ijs.be/online-ijs-bestellen/">Bestel online</a>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Bettestraat+12+9190+Stekene">Route naar de automaat</a>
+        </div>
+      </div>
       <p class="kaart-chip" id="kaart-chip" hidden>Voorbeeldkaart. De live posities verschijnen op pitz-ijs.be.</p>
     </div>
   </section>
@@ -164,7 +175,7 @@
   <section class="feest" id="feest" aria-labelledby="feest-t">
     <div class="feest-txt">
       <h2 class="l rise" id="feest-t">Een ijskar<br>op je feest?</h2>
-      <p class="s base">Trouw, communie, verjaardag of bedrijfsfeest: onze ijskarren rijden ook naar jou. Geef de datum en de locatie mee, wij doen de rest.</p>
+      <p class="s base">Trouw, communie, verjaardag of bedrijfsfeest: onze ijskarren rijden ook naar jou. Reserveren kan voor feesten van 1 maart tot 30 september, tot een dag op voorhand.</p>
       <div class="actions">
         <a class="btn" href="https://pitz-ijs.be/ijskar-op-locatie-feesten#ijskar-huren">Reserveer voor je feest</a>
         <a class="link" href="https://pitz-ijs.be/wp-content/uploads/2026/02/Prijzen-Pitz-ijswagens-2026.pdf">Prijslijst 2026</a>

@@ -201,7 +201,7 @@ button { font: inherit; color: inherit; }
 /* =========================================================
    SMAKEN: marquee (bolletjes vrijstaand op papier, zachte schaduw rechtsonder)
    ========================================================= */
-.smaken-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 40px; margin-bottom: clamp(24px, 3vw, 40px); }
+.smaken-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 40px; margin-bottom: clamp(0px, 1vw, 12px); }
 .marquee {
   overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
@@ -209,7 +209,7 @@ button { font: inherit; color: inherit; }
 }
 .marquee.dragging { cursor: grabbing; }
 .marquee:focus-visible { outline-offset: -3px; }
-.marquee-track { display: flex; gap: clamp(8px, 1.4vw, 24px); width: max-content; padding: 28px 0 8px; will-change: transform; }
+.marquee-track { display: flex; gap: clamp(8px, 1.4vw, 24px); width: max-content; padding: 56px 0 16px; will-change: transform; }
 
 .scoop { flex: none; width: clamp(150px, 14vw, 210px); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .scoop .ball { position: relative; width: 100%; aspect-ratio: 1; }
@@ -256,6 +256,14 @@ button { font: inherit; color: inherit; }
 }
 .kaart-live.live #map { visibility: visible; }
 .kaart-live.live .gmap { display: none; }
+.kaart-seizoen {
+  position: absolute; left: var(--pitz-rand); top: var(--pitz-rand); z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  width: min(440px, calc(100% - 2 * var(--pitz-rand))); padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--pitz-radius-kaart); background: var(--pitz-creme);
+}
+.kaart-seizoen[hidden] { display: none; }
+.kaart-seizoen .actions { margin-top: 6px; }
 .kaart-chip {
   position: absolute; left: var(--pitz-rand); bottom: var(--pitz-rand); margin: 0; padding: 14px 20px; max-width: calc(100% - 2 * var(--pitz-rand));
   border-radius: var(--pitz-radius-knop); background: var(--pitz-creme); font-size: var(--pitz-klein); font-weight: 600;

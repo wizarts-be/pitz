@@ -45,6 +45,16 @@ staging blijft de Google-kaart staan met een labeltje. Let op: de Google-embed z
 van Google, dus opnemen in de cookiebanner/privacyverklaring. Voor een staging-domein moet de beheerder van map-pitz-ijs.vercel.app
 dat domein toevoegen.
 
+## Seizoen ijskar
+Van oktober tot februari verschijnt op de kaart automatisch "De ijskarren rusten even".
+Periode staat in `assets/js/kaart.js` (SEIZOEN: maart t/m september), afgeleid van de
+feestreservaties op pitz-ijs.be (1 maart - 30 september). Nakijken bij Pitz of dat ook
+voor de ijskar aan huis klopt.
+
+## Preview-link
+GitHub Pages: https://wizarts-be.github.io/pitz/ (staat op `noindex` zolang er
+voorbeeldbeelden op staan: de meta-tag `robots` in index.html weghalen bij livegang).
+
 ## Open punten
 - Alle foto's en bolletjes zijn voorbeeldbeelden: niet online zetten. De bolletjes in
   assets/img/smaken zijn opgekuist (schep weg, bijgesneden, 440px WebP); originelen in PITZ-huisstijl/.

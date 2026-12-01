@@ -11,6 +11,13 @@
   const map = document.getElementById('map');
   const chip = document.getElementById('kaart-chip');
   if (!wrap || !map) return;
+
+  // Seizoen: de ijskarren rijden van maart tot september (bron: reservatieperiode op
+  // pitz-ijs.be, 1 maart - 30 september). Daarbuiten tonen we een kaartje op de kaart.
+  const SEIZOEN = { van: 2, tot: 8 }; // maanden, 0 = januari
+  const maand = new Date().getMonth();
+  const seizoen = document.getElementById('kaart-seizoen');
+  if (seizoen && (maand < SEIZOEN.van || maand > SEIZOEN.tot)) seizoen.hidden = false;
   const BASE = 'https://map-pitz-ijs.vercel.app/';
   let loaded = false;
 
