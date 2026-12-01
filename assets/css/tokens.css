@@ -1,0 +1,54 @@
+/* PITZ — design tokens (bron: PITZ-huisstijl/design-system, v1 dec 2026)
+   Lettertype wordt lokaal geladen (geen Google Fonts: sneller en GDPR-vriendelijk). */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/Archivo-variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Kleur — geen zwart */
+  --pitz-rood: #C8221F;        /* hoofdkleur: alle tekst, logo, knoppen */
+  --pitz-rood-diep: #9E1A17;   /* tweede tint op rode vlakken */
+  --pitz-papier: #EFEBE4;      /* standaard achtergrond */
+  --pitz-creme: #F6F1EA;       /* tekst op rood, kaarten, invoervelden */
+  --pitz-zand: #E6DED2;        /* zachte band om een blok af te zetten */
+  --pitz-weg: #EADFD0;         /* routes op de kaart */
+
+  /* Typografie */
+  --pitz-font: "Archivo", system-ui, sans-serif;
+  --pitz-gewicht-tekst: 500;
+  --pitz-gewicht-link: 600;
+  --pitz-gewicht-titel: 800;
+
+  --pitz-xl: clamp(76px, 13vw, 200px);    /* PITZ, 24/7, paginatitel */
+  --pitz-l: clamp(44px, 6.4vw, 104px);    /* sectietitel */
+  --pitz-getal: clamp(52px, 6.2vw, 96px); /* grote cijfers */
+  --pitz-m: clamp(24px, 2.2vw, 34px);     /* tussentitel, statement */
+  --pitz-tekst: 16px;                     /* lopende tekst */
+  --pitz-klein: 14px;                     /* bijschrift, menu, footer */
+
+  --pitz-regel-tekst: 1.5;
+  --pitz-regel-klein: 1.45;
+
+  /* Ruimte */
+  --pitz-rand: clamp(20px, 3vw, 44px);    /* zijmarge pagina */
+  --pitz-sectie: clamp(70px, 9vw, 130px); /* ruimte tussen secties */
+  --pitz-sectie-groot: clamp(90px, 11vw, 170px);
+  --pitz-gap: clamp(28px, 4vw, 64px);
+
+  /* Vorm */
+  --pitz-knop-hoogte: 50px;
+  --pitz-radius-knop: 999px;
+  --pitz-radius-kaart: 28px;
+
+  /* Beweging */
+  --pitz-ease: cubic-bezier(.2, .7, .2, 1);
+  --pitz-ease-veer: cubic-bezier(.34, 1.45, .55, 1);
+}
