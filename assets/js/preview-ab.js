@@ -21,8 +21,8 @@
   el.setAttribute('aria-label', 'Kies een versie');
   el.innerHTML = `
     <span class="ab-t">Versie</span>
-    <a href="${root}" ${isB ? '' : 'aria-current="page"'}>A<small>nieuw logo</small></a>
-    <a href="${root}v2/" ${isB ? 'aria-current="page"' : ''}>B<small>oud logo</small></a>`;
+    <a href="${root}" title="Versie A: nieuw logo" ${isB ? '' : 'aria-current="page"'}>A<small>nieuw logo</small></a>
+    <a href="${root}v2/" title="Versie B: oud logo" ${isB ? 'aria-current="page"' : ''}>B<small>oud logo</small></a>`;
   el.addEventListener('click', e => {
     const a = e.target.closest('a');
     if (!a || a.hasAttribute('aria-current')) { if (a) e.preventDefault(); return; }
