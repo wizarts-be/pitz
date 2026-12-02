@@ -47,10 +47,9 @@ van Google, dus opnemen in de cookiebanner/privacyverklaring. Voor een staging-d
 dat domein toevoegen.
 
 ## Seizoen ijskar
-Van oktober tot februari verschijnt op de kaart automatisch "De ijskarren rusten even".
-Periode staat in `assets/js/kaart.js` (SEIZOEN: maart t/m september), afgeleid van de
-feestreservaties op pitz-ijs.be (1 maart - 30 september). Nakijken bij Pitz of dat ook
-voor de ijskar aan huis klopt.
+pitz-ijs.be noemt geen vast seizoen: de ijskarren rijden "bij mooi weer elke dag uit".
+1 maart - 30 september geldt enkel voor reservaties van een ijskar op een feest.
+Van oktober tot februari toont de kaart een neutraal kaartje "Geen ijskar te zien?" (`assets/js/kaart.js`).
 
 ## Preview-link
 GitHub Pages: https://wizarts-be.github.io/pitz/ (staat op `noindex` zolang er
