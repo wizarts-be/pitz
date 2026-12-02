@@ -83,32 +83,21 @@ button { font: inherit; color: inherit; }
 .menu nav a { font: 400 44px/1.15 var(--serif); font-variation-settings: 'opsz' 1200, 'wdth' 87.5; }
 .menu p { color: var(--mute); margin: 0; }
 
-/* hero */
-.hero { padding: clamp(116px, 10.5vw, 160px) var(--pad) var(--gap); overflow: clip; }
-.lede { text-align: center; color: var(--mute); margin: 26px 0 0; font-size: 16px; }
-.flow { position: relative; margin: clamp(44px, 4vw, 64px) auto clamp(40px, 4vw, 60px); max-width: 1500px; }
-.flow-stage { position: relative; height: clamp(360px, 40vw, 620px); perspective: 1600px; }
-.card {
-  position: absolute; left: 50%; top: 50%; width: clamp(230px, 27vw, 420px); aspect-ratio: 3 / 4;
-  transform-origin: 50% 50%; transition: transform 1s cubic-bezier(.2,.75,.2,1), opacity .9s, filter .9s;
-  cursor: pointer; will-change: transform; background: var(--ink-2);
-}
-.card img { width: 100%; height: 100%; object-fit: cover; }
-.card.side { filter: brightness(.72); }
-.card.side:hover { filter: brightness(.9); }
-.no-js .flow-stage { display: flex; gap: 16px; overflow-x: auto; height: auto; }
-.flow-ctl { display: flex; justify-content: center; gap: 10px; margin-top: 34px; }
-.arrow {
-  width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(242,239,233,.3); background: none; cursor: pointer;
-  display: grid; place-items: center; transition: border-color .25s;
-}
-.arrow:hover { border-color: var(--off); }
-.arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.drijf { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
-.drijf img { position: absolute; will-change: transform; filter: drop-shadow(0 24px 30px rgba(0,0,0,.45)); }
-.drijf img:nth-child(1) { width: clamp(90px, 10vw, 170px); left: 14%; bottom: 2%; }
-.drijf img:nth-child(2) { width: clamp(64px, 6.4vw, 110px); right: 17%; top: -4%; }
-.drijf img:nth-child(3) { width: clamp(100px, 11.5vw, 190px); right: 11%; bottom: -6%; }
+/* hero: foto links, donker vlak met groot logo rechts */
+.hero { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; height: 100svh; min-height: 640px; }
+.hero-foto { position: relative; overflow: hidden; background: var(--ink-2); }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 92%; animation: herofoto 2.2s cubic-bezier(.2,.7,.2,1) both; }
+.hero-foto::after { content: ""; position: absolute; inset: 0 0 auto; height: 200px; background: linear-gradient(rgba(17,17,17,.8), rgba(17,17,17,.5) 45%, transparent); }
+@keyframes herofoto { from { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .hero-foto img { animation: none; } }
+.hero-vlak { display: flex; flex-direction: column; min-width: 0; padding: 100px clamp(20px, 3.4vw, 56px) clamp(24px, 3.4vw, 56px); }
+.hero-tekst { margin: auto 0; display: flex; flex-direction: column; align-items: center; }
+.hero .h1 { font-size: clamp(32px, 3.5vw, 58px); line-height: 1.08; }
+.lede { text-align: center; color: var(--mute); margin: 20px 0 34px; font-size: 16px; }
+.hero-merk { width: 100%; height: auto; }
+/* bovenaan staat het logo al groot in beeld: klein logo pas na scrollen */
+.brand { transition: opacity .4s, visibility .4s; }
+.nav:not(.solid) .brand { opacity: 0; visibility: hidden; }
 
 /* split */
 .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
@@ -288,16 +277,21 @@ button { font: inherit; color: inherit; }
   .band { min-height: 92vh; }
   .facts { grid-template-columns: 1fr; gap: 16px; }
 }
+@media (max-width: 820px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(240px, 1fr) auto; height: auto; min-height: 100svh; }
+  .hero-foto { min-height: 0; }
+  .hero-foto img { position: absolute; inset: 0; }
+  .hero-vlak { padding: 34px var(--pad) 28px; gap: 34px; }
+  .hero-tekst { margin: 0; }
+  /* preview: schakelaar niet over het grote logo */
+  body .ab { bottom: auto; top: 76px; }
+  .lede { margin: 12px 0 24px; }
+}
 @media (max-width: 520px) {
   .sticky { display: inline-flex; left: var(--pad); right: var(--pad); bottom: 16px; }
   .foot { padding-bottom: 100px; }
   .weten { grid-template-columns: 1fr; gap: 26px; }
   .nav .btn-s { display: none; }
-  .flow-stage { height: 400px; }
-  .drijf img:nth-child(1) { left: 2%; bottom: 24%; width: 78px; }
-  .drijf img:nth-child(2) { display: none; }
-  .drijf img:nth-child(3) { right: 2%; top: -2%; bottom: auto; width: 84px; }
-  .card { width: 62vw; }
   .ctas .btn { flex: 1 1 100%; }
   .foot-small { flex-direction: column; gap: 6px; }
 }

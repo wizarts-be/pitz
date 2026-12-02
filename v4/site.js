@@ -23,61 +23,6 @@ window.PITZ = { reduce: matchMedia('(prefers-reduced-motion: reduce)').matches, 
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
 
-  // opening: waaier van foto's
-  const flow = document.getElementById('flow');
-  if (flow) {
-    const cards = [...flow.querySelectorAll('.card')];
-    const n = cards.length;
-    let active = 3, timer = null, paused = false;
-    const layout = () => {
-      const w = cards[0].offsetWidth, narrow = window.innerWidth < 720;
-      cards.forEach((c, i) => {
-        let k = i - active; if (k > n / 2) k -= n; if (k < -n / 2) k += n;
-        const a = Math.abs(k), s = Math.sign(k);
-        const x = a === 0 ? 0 : s * (w * (narrow ? .62 : .74) + (a - 1) * w * (narrow ? .42 : .6));
-        const sc = a === 0 ? 1 : a === 1 ? .84 : .7;
-        const ry = a === 0 ? 0 : s * (a === 1 ? 22 : 32);
-        c.style.transform = 'translate(-50%,-50%) translateX(' + x.toFixed(1) + 'px) rotateY(' + ry + 'deg) scale(' + sc + ')';
-        c.style.zIndex = 10 - a;
-        c.style.opacity = a > 2 ? 0 : 1;
-        c.style.pointerEvents = a > 2 ? 'none' : 'auto';
-        c.classList.toggle('side', a > 0);
-        c.setAttribute('aria-hidden', a === 0 ? 'false' : 'true');
-      });
-    };
-    const go = (to) => { active = (to + n) % n; layout(); };
-    cards.forEach((c, i) => c.addEventListener('click', () => { go(i); restart(); }));
-    flow.querySelectorAll('.arrow').forEach((b) => b.addEventListener('click', () => { go(active + Number(b.dataset.dir)); restart(); }));
-    flow.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { go(active - 1); restart(); } if (e.key === 'ArrowRight') { go(active + 1); restart(); } });
-    const restart = () => { clearInterval(timer); if (!reduce && !paused) timer = setInterval(() => go(active + 1), 4200); };
-    flow.addEventListener('mouseenter', () => { paused = true; clearInterval(timer); });
-    flow.addEventListener('mouseleave', () => { paused = false; restart(); });
-    flow.addEventListener('focusin', () => { paused = true; clearInterval(timer); });
-    flow.addEventListener('focusout', () => { paused = false; restart(); });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else restart(); });
-    layout(); restart();
-    window.addEventListener('resize', layout);
-
-    // zwevende bolletjes rond de waaier
-    const drijf = [...document.querySelectorAll('#drijf img')];
-    let mx = .5, my = .5, tmx = .5, tmy = .5;
-    window.addEventListener('mousemove', (e) => { tmx = e.clientX / innerWidth; tmy = e.clientY / innerHeight; });
-    const float = (t) => {
-      mx += (tmx - mx) * .05; my += (tmy - my) * .05;
-      const sy = Math.min(window.scrollY, innerHeight);
-      drijf.forEach((el, i) => {
-        const d = Number(el.dataset.d);
-        const bob = Math.sin(t * .0008 + i * 2.1) * 10 * d;
-        const dx = (mx - .5) * -50 * d;
-        const dy = (my - .5) * -30 * d + bob - sy * .18 * d;
-        const r = Math.sin(t * .0005 + i) * 6;
-        el.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + r.toFixed(2) + 'deg)';
-      });
-      requestAnimationFrame(float);
-    };
-    if (!reduce) requestAnimationFrame(float);
-  }
-
   // smaken: lijst met een zwevend bolletje
   const lijst = document.getElementById('lijst');
   if (lijst) {
