@@ -19,6 +19,7 @@ assets/img, logo, fonts
    schuift mee onder de link; voorbij de hero een crème balk. Mobiel: rood menu over het hele scherm
 2. Hero: foto (zwart, zonder overlay) met crème logo, crème vlak met titel, "Bestel online" + "Bel 03 789 28 38"
 3. Elke dag vers gedraaid (ontwerp designer)
+   Daarna: "Dit kan je bij Pitz" (6 titels, telkens één open; klantfeedback 2 dec)
 4. 23 smaken: marquee (zelf lopend, sleep/swipe/trackpad/pijltjes)
 5. USP: zin met beelden erin + 3 cijfers
 6. Waar is de ijskar nu? kop + belknop, kaart tegen de rand
@@ -68,11 +69,15 @@ voorbeeldbeelden op staan: de meta-tag `robots` in index.html weghalen bij liveg
 `../PITZ-huisstijl/logo/oud/`). Gebruikt dezelfde assets als v1, plus
 `assets/css/v2-oud-logo.css` en `assets/logo/oud/` (badge + favicons).
 Lokaal: http://127.0.0.1:8765/v2/ - online: https://wizarts-be.github.io/pitz/v2/
-Let op: wijzigingen aan `index.html` ook in `v2/index.html` doorvoeren.
+Let op: wijzig enkel `index.html` en voer dan `python3 maak-versies.py` uit (maakt v2/ en v3/).
 Het oude logo is enkel een PNG van 436px: max. ~214px breed tonen (scherp op retina).
 Voor groter of drukwerk is een vectorbestand (SVG/AI) van het oude logo nodig.
 
+## Versie 3 (C): zwart
+`v3/index.html` + `assets/css/v3-zwart.css` + `assets/logo/zwart/`. Naar het voorbeeld van een collega
+(`../voorbeelden/PITZ-versie-C-zwart.html`): warm zwart, rood enkel als accent. Wijkt bewust af van de huisstijl.
+
 ### A/B-schakelaar (preview)
-Op beide versies staat linksonder een knop "Versie A / B" (`assets/js/preview-ab.js` +
+Op elke versie staat linksonder een knop "Versie A / B / C" (`assets/js/preview-ab.js` +
 `assets/css/preview-ab.css`). Bij livegang: die twee regels onder `<!-- PREVIEW A/B -->`
-uit index.html halen en de niet-gekozen versie verwijderen.
+uit index.html halen en de niet-gekozen versies verwijderen.

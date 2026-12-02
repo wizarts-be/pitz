@@ -1,9 +1,10 @@
-/* PITZ - PREVIEW: schakelaar tussen versie A (nieuw logo) en B (oud logo).
+/* PITZ - PREVIEW: schakelaar tussen versie A (nieuw logo), B (oud logo) en C (zwart).
    Enkel voor de keuze van de klant. Bij livegang: dit script + preview-ab.css
-   uit index.html halen (en de map v2/ verwijderen of de gekozen versie behouden). */
+   uit index.html halen (en de mappen v2/ en v3/ verwijderen of de gekozen versie behouden). */
 (() => {
-  const isB = /\/v2\/?(index\.html)?$/.test(location.pathname);
-  const root = new URL(isB ? '../' : './', location.href).href;
+  const m = location.pathname.match(/\/(v[23])\/?(index\.html)?$/);
+  const nu = m ? m[1] : '';
+  const root = new URL(nu ? '../' : './', location.href).href;
   const KEY = 'pitz-ab-scroll';
 
   // zelfde plek op de pagina houden bij het wisselen
@@ -16,13 +17,15 @@
     });
   }
 
+  const VERSIES = [['', 'A', 'nieuw logo'], ['v2', 'B', 'oud logo'], ['v3', 'C', 'zwart']]
+    .map(([map, letter, naam]) => `<a href="${root}${map && map + '/'}" title="Versie ${letter}: ${naam}" ${map === nu ? 'aria-current="page"' : ''}>${letter}<small>${naam}</small></a>`)
+    .join('');
+
   const el = document.createElement('nav');
   el.className = 'ab';
   el.setAttribute('aria-label', 'Kies een versie');
   el.innerHTML = `
-    <span class="ab-t">Versie</span>
-    <a href="${root}" title="Versie A: nieuw logo" ${isB ? '' : 'aria-current="page"'}>A<small>nieuw logo</small></a>
-    <a href="${root}v2/" title="Versie B: oud logo" ${isB ? 'aria-current="page"' : ''}>B<small>oud logo</small></a>`;
+    <span class="ab-t">Versie</span>${VERSIES}`;
   el.addEventListener('click', e => {
     const a = e.target.closest('a');
     if (!a || a.hasAttribute('aria-current')) { if (a) e.preventDefault(); return; }

@@ -191,6 +191,57 @@ button { font: inherit; color: inherit; }
 }
 
 /* =========================================================
+   WAT KAN JE BIJ PITZ: 6 grote titels, telkens één open (native <details name>)
+   ========================================================= */
+/* Hiërarchie: open = groot, rood vlak met crème tekst; dicht = kleine titel op zand. */
+.kan { background: var(--pitz-creme); interpolate-size: allow-keywords; }
+.kan-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--pitz-gap); align-items: start; }
+.kan-kop { position: sticky; top: 110px; }
+.kan-kop .l { max-width: 7ch; }
+.kan-lijst { display: flex; flex-direction: column; gap: 10px; }
+.kan-rij {
+  position: relative; overflow: hidden; border-radius: var(--pitz-radius-kaart);
+  background: var(--pitz-zand); transition: background-color .35s ease, color .35s ease;
+}
+.kan-rij summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  min-height: 72px; padding: 16px clamp(22px, 2.4vw, 36px); cursor: pointer; list-style: none; border-radius: inherit;
+}
+.kan-rij summary::-webkit-details-marker { display: none; }
+.kan-rij summary:focus-visible { outline-offset: -5px; }
+.kan-rij h3 { margin: 0; font-weight: 800; font-size: clamp(21px, 1.8vw, 27px); line-height: 1; letter-spacing: -.03em; transition: font-size .4s var(--pitz-ease), transform .4s var(--pitz-ease); }
+.kan-rij:not([open]) summary:hover h3 { transform: translateX(8px); }
+.kan-plus { position: relative; flex: none; width: 18px; height: 18px; }
+.kan-plus::before, .kan-plus::after { content: ""; position: absolute; left: 0; right: 0; top: 7.5px; height: 3px; border-radius: 2px; background: currentColor; transition: transform .35s var(--pitz-ease); }
+.kan-plus::after { transform: rotate(90deg); }
+.kan-rij[open] .kan-plus::after { transform: none; }
+
+.kan-rij[open] { background: var(--pitz-rood); color: var(--pitz-creme); }
+.kan-rij[open] :focus-visible { outline-color: var(--pitz-creme); }
+.kan-rij[open] summary { padding-top: clamp(24px, 2.4vw, 36px); }
+.kan-rij[open] h3 { font-size: clamp(34px, 3.9vw, 60px); }
+.kan-meer { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; min-height: 190px; padding: 4px clamp(200px, 19vw, 290px) clamp(24px, 2.4vw, 36px) clamp(22px, 2.4vw, 36px); }
+.kan-meer .actions { margin-top: auto; }
+.kan-rij::details-content { height: 0; overflow: clip; transition: height .45s var(--pitz-ease), content-visibility .45s allow-discrete; }
+.kan-rij[open]::details-content { height: auto; }
+.kan-bol { position: absolute; right: -18px; bottom: -22px; width: clamp(180px, 17vw, 250px); height: auto; pointer-events: none; animation: bol .6s var(--pitz-ease-veer) both; }
+.kan-rij:not([open]) .kan-bol { display: none; }
+@keyframes bol { from { transform: translate(40px, 40px) rotate(40deg); opacity: 0; } }
+@media (max-width: 860px) {
+  .kan-in { grid-template-columns: 1fr; }
+  .kan-kop { position: static; }
+  .kan-kop .l { max-width: none; }
+}
+@media (max-width: 560px) {
+  .kan-meer { padding-right: 22px; padding-bottom: 120px; }
+  .kan-bol { width: 138px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kan-bol { animation: none; }
+  .kan-rij, .kan-rij h3, .kan-plus::before, .kan-plus::after, .kan-rij::details-content { transition: none; }
+}
+
+/* =========================================================
    RODE BAND (ontwerp designer)
    ========================================================= */
 .red { background: var(--pitz-rood); color: var(--pitz-creme); display: flex; flex-wrap: wrap; }
