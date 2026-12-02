@@ -80,3 +80,6 @@ Voor groter of drukwerk is een vectorbestand (SVG/AI) van het oude logo nodig.
 Op elke versie staat linksonder een knop "Versie A / B / C" (`assets/js/preview-ab.js` +
 `assets/css/preview-ab.css`). Bij livegang: die twee regels onder `<!-- PREVIEW A/B -->`
 uit index.html halen en de niet-gekozen versies verwijderen.
+
+## Versie D (v4/)
+Apart ontwerp, niet gemaakt door maak-versies.py. Wijzig `v4/index.html`, `v4/style.css` en `v4/site.js` rechtstreeks. Teksten die in A wijzigen dus ook hier aanpassen.
