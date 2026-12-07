@@ -2,9 +2,23 @@
 window.PITZ = window.PITZ || {};
 PITZ.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 PITZ.canObserve = 'IntersectionObserver' in window;
+// seizoen ijskarren: maart (2) t/m september (8), 0 = januari
+PITZ.seizoen = ((m) => m >= 2 && m <= 8)(new Date().getMonth());
 
 (() => {
   const { reduce, canObserve } = PITZ;
+
+  /* ---- seizoen: de ijskarren rijden van 1 maart tot 30 september ---- */
+  // Daarbuiten enkel winkel en automaat: winkel bovenaan en open, ijskar krijgt "vanaf 1 maart".
+  if (!PITZ.seizoen) {
+    const lijst = document.querySelector('.kan-lijst');
+    const winkel = lijst && lijst.querySelector('[data-winkel]');
+    if (winkel) {
+      lijst.prepend(winkel);
+      lijst.querySelectorAll('details').forEach((d) => { d.open = d === winkel; });
+    }
+    document.querySelectorAll('.kan-tag').forEach((t) => { t.hidden = false; });
+  }
 
   /* ---- tekst en beeld schuiven zacht in ---- */
   // .reveal heeft clip-path: inset(100%), waardoor de observer het element zelf als

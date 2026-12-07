@@ -19,15 +19,17 @@ assets/img, logo, fonts
    schuift mee onder de link; voorbij de hero een crème balk. Mobiel: rood menu over het hele scherm
 2. Hero: foto (zwart, zonder overlay) met crème logo, crème vlak met titel, "Bestel online" + "Bel 03 789 28 38"
 3. Elke dag vers gedraaid (ontwerp designer)
-   Daarna: "Dit kan je bij Pitz" (6 titels, telkens één open; klantfeedback 2 dec)
+   Daarna: "Dit kan je bij Pitz" (6 titels, telkens één open; volgorde ijskar, feest, online,
+   winkel, ijstaarten, vraag. Buiten het seizoen staat de winkel bovenaan en open)
 4. 23 smaken: marquee (zelf lopend, sleep/swipe/trackpad/pijltjes)
 5. USP: zin met beelden erin + 3 cijfers
 6. Waar is de ijskar nu? kop + belknop, kaart tegen de rand
-7. Goed om te weten: betalen, aan boord, deuntje, na 22 uur
-8. Een ijskar op je feest? (crème, foto tegen de rand)
-9. Koen & Ilse (foto groot tegen de rand)
-10. 24/7 ijsautomaat (ontwerp designer)
-11. Footer: rood op papier, contact, openingsuren, adres, woordmerk
+7. Een ijskar op je feest? (crème, foto tegen de rand)
+8. Wat klanten zeggen: 5 reviews (goedgekeurd door de klant, de 2de uit de lijst niet)
+9. Goed om te weten: betalen, aan boord, deuntje, na 22 uur
+10. Koen & Ilse (foto groot tegen de rand)
+11. 24/7 ijsautomaat (ontwerp designer)
+12. Footer: rood op papier, contact, openingsuren, adres, woordmerk
 
 Beweging: tekst schuift in, foto's onthullen met een wipe, lichte parallax op grote foto's
 (enkel in browsers met scroll-animaties), cijfers tellen op. Alles stil bij "minder beweging".
@@ -47,9 +49,11 @@ van Google, dus opnemen in de cookiebanner/privacyverklaring. Voor een staging-d
 dat domein toevoegen.
 
 ## Seizoen ijskar
-pitz-ijs.be noemt geen vast seizoen: de ijskarren rijden "bij mooi weer elke dag uit".
-1 maart - 30 september geldt enkel voor reservaties van een ijskar op een feest.
-Van oktober tot februari toont de kaart een neutraal kaartje "Geen ijskar te zien?" (`assets/js/kaart.js`).
+De ijskarren rijden van 1 maart tot en met 30 september (bevestigd door de klant). Daarbuiten enkel
+afhalen in de winkel en aan de automaat. IJstaarten worden nooit geleverd (te fragiel).
+`PITZ.seizoen` in `assets/js/site.js` bepaalt dit. Van oktober tot februari:
+- de kaart toont het kaartje "Geen ijskar te zien?" (`assets/js/kaart.js`)
+- in "Dit kan je bij Pitz" staat Winkel en automaat bovenaan en open, IJskar aan huis krijgt "vanaf 1 maart"
 
 ## Preview-link
 GitHub Pages: https://wizarts-be.github.io/pitz/ (staat op `noindex` zolang er

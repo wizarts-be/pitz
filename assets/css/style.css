@@ -211,6 +211,8 @@ button { font: inherit; color: inherit; }
 .kan-rij summary:focus-visible { outline-offset: -5px; }
 .kan-rij h3 { margin: 0; font-weight: 800; font-size: clamp(21px, 1.8vw, 27px); line-height: 1; letter-spacing: -.03em; transition: font-size .4s var(--pitz-ease), transform .4s var(--pitz-ease); }
 .kan-rij:not([open]) summary:hover h3 { transform: translateX(8px); }
+.kan-tag { margin-left: auto; padding: 5px 12px; border-radius: var(--pitz-radius-knop); background: var(--pitz-creme); font-size: var(--pitz-klein); font-weight: var(--pitz-gewicht-link); white-space: nowrap; }
+.kan-rij[open] .kan-tag { background: var(--pitz-rood-diep); }
 .kan-plus { position: relative; flex: none; width: 18px; height: 18px; }
 .kan-plus::before, .kan-plus::after { content: ""; position: absolute; left: 0; right: 0; top: 7.5px; height: 3px; border-radius: 2px; background: currentColor; transition: transform .35s var(--pitz-ease); }
 .kan-plus::after { transform: rotate(90deg); }
@@ -319,6 +321,21 @@ button { font: inherit; color: inherit; }
   position: absolute; left: var(--pitz-rand); bottom: var(--pitz-rand); margin: 0; padding: 14px 20px; max-width: calc(100% - 2 * var(--pitz-rand));
   border-radius: var(--pitz-radius-knop); background: var(--pitz-creme); font-size: var(--pitz-klein); font-weight: 600;
 }
+
+/* =========================================================
+   REVIEWS: citaten van klanten in kaarten
+   ========================================================= */
+.reviews-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--pitz-gap); align-items: start; }
+.review-lijst { margin: 0; padding: 0; list-style: none; columns: 2 260px; column-gap: 16px; }
+.review { break-inside: avoid; margin-bottom: 16px; }
+.review figure { margin: 0; padding: clamp(24px, 2.4vw, 34px); border-radius: var(--pitz-radius-kaart); background: var(--pitz-creme); }
+.sterren { margin: 0 0 14px; letter-spacing: .12em; font-size: 18px; line-height: 1; }
+.review blockquote { margin: 0; }
+.review blockquote p { margin: 0; font-size: 18px; line-height: 1.45; font-weight: var(--pitz-gewicht-tekst); }
+.review blockquote p::before { content: "\201C"; }
+.review blockquote p::after { content: "\201D"; }
+.review figcaption { margin-top: 18px; font-size: var(--pitz-klein); font-weight: 800; }
+@media (max-width: 860px) { .reviews-in { grid-template-columns: 1fr; } }
 
 /* =========================================================
    GOED OM TE WETEN
