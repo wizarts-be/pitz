@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PITZ - voorstellen ijskar-zones</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+:root {
+  --zone-groen: #3E8E4F; --zone-blauw: #3767B5; --zone-oranje: #E58A2F;
+  --zone-rood: var(--pitz-rood); --zone-geel: #EDC23B; --zone-paars: #7B4A9E;
+  --uitleg-vlak: #26282C; --uitleg-tekst: #E8EAED; --uitleg-font: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.zone-groen  { --z: var(--zone-groen);  --zt: var(--pitz-creme); }
+.zone-blauw  { --z: var(--zone-blauw);  --zt: var(--pitz-creme); }
+.zone-oranje { --z: var(--zone-oranje); --zt: var(--pitz-rood-diep); }
+.zone-rood   { --z: var(--zone-rood);   --zt: var(--pitz-creme); }
+.zone-geel   { --z: var(--zone-geel);   --zt: var(--pitz-rood-diep); }
+.zone-paars  { --z: var(--zone-paars);  --zt: var(--pitz-creme); }
+
+/* uitleg-balk tussen de voorstellen (hoort niet bij het ontwerp) */
+.uitleg { background: var(--uitleg-vlak); color: var(--uitleg-tekst); font: 500 13px/1.5 var(--uitleg-font); padding: 16px var(--pitz-rand); }
+.uitleg b { font-weight: 700; }
+
+.vk { background: var(--pitz-zand); padding-top: var(--pitz-sectie); }
+.vk-kop { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; margin-bottom: 48px; }
+.vk-kop .l { margin: 0; max-width: 12ch; }
+.vk-kop .base { max-width: 34ch; }
+.vk-noot { padding-block: 24px var(--pitz-sectie); opacity: .8; }
+a.ka, a.kb, a.kc { text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--pitz-rood); outline-offset: -6px; }
+
+/* ===== A: zes kleurkolommen naast elkaar, van rand tot rand ===== */
+.va { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ka { position: relative; display: flex; flex-direction: column; gap: 16px; min-height: 540px; padding: 32px 24px 28px; overflow: hidden; background: var(--z); color: var(--zt); }
+.ka-kleur { font-weight: 800; font-size: clamp(28px, 2.6vw, 44px); line-height: 1; letter-spacing: -.03em; }
+.ka-plaatsen { font-weight: 600; font-size: 16px; line-height: 1.45; }
+.ka-bol { position: absolute; left: 50%; bottom: 76px; width: 78%; max-width: 220px; height: auto; transform: translateX(-50%) rotate(-8deg); transition: transform .5s var(--pitz-ease-veer); }
+.ka-nr { margin-top: auto; position: relative; font-weight: 800; font-size: clamp(16px, 1.35vw, 22px); letter-spacing: -.02em; white-space: nowrap; }
+.ka:hover .ka-bol { transform: translateX(-50%) translateY(-14px) rotate(6deg) scale(1.06); }
+@media (max-width: 1100px) { .va { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .va { grid-template-columns: 1fr; }
+  .ka { min-height: 0; padding: 24px var(--pitz-rand); display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 4px 16px; }
+  .ka-bol { position: static; grid-column: 2; grid-row: 1 / span 3; width: 96px; transform: rotate(-8deg); align-self: center; }
+  .ka:hover .ka-bol { transform: rotate(6deg) scale(1.06); }
+}
+
+/* ===== B: zes volle banden onder elkaar, zoals een dienstregeling ===== */
+.kb {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto; align-items: center; gap: 8px 32px;
+  padding: 28px var(--pitz-rand); background: var(--z); color: var(--zt); transition: padding .4s var(--pitz-ease);
+}
+.kb-kleur { font-weight: 800; font-size: clamp(40px, 5.4vw, 88px); line-height: .9; letter-spacing: -.04em; }
+.kb-plaatsen { font-weight: 600; font-size: clamp(16px, 1.4vw, 21px); line-height: 1.35; }
+.kb-nr { font-weight: 800; font-size: clamp(20px, 2vw, 32px); letter-spacing: -.02em; white-space: nowrap; }
+.kb:hover { padding-block: 40px; }
+@media (max-width: 760px) {
+  .kb { grid-template-columns: 1fr; padding: 24px var(--pitz-rand); }
+  .kb:hover { padding-block: 24px; }
+}
+
+/* ===== C: tegels als een mozaïek (3 x 2), geen tussenruimte, bol groot ===== */
+.vc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kc { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 360px; padding: 32px; overflow: hidden; background: var(--z); color: var(--zt); }
+.kc-bol { position: absolute; right: -40px; top: -40px; width: 230px; height: auto; transition: transform .5s var(--pitz-ease-veer); }
+.kc-kleur { font-size: var(--pitz-klein); font-weight: 600; }
+.kc-plaatsen { max-width: 22ch; margin-top: auto; font-weight: 800; font-size: clamp(22px, 2vw, 32px); line-height: 1.1; letter-spacing: -.03em; }
+.kc-nr { margin-top: 12px; font-weight: 800; font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.kc:hover .kc-bol { transform: rotate(25deg) scale(1.08); }
+@media (max-width: 900px) { .vc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .vc { grid-template-columns: 1fr; } .kc { min-height: 240px; } .kc-bol { width: 170px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ka-bol, .kb, .kc-bol { transition: none; }
+}
+
+/* ===== C1 en C2: zelfde mozaïek als C, maar rustig ===== */
+.vd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--pitz-zand); }
+.kd {
+  position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 340px; padding: 32px; overflow: hidden;
+  background: var(--pitz-creme); color: var(--pitz-rood); transition: background-color .4s ease, color .4s ease;
+}
+.kd-bol { position: absolute; right: -36px; top: -36px; width: 200px; height: auto; transition: transform .6s var(--pitz-ease-veer); }
+.kd-kleur { display: flex; align-items: center; gap: 12px; font-size: var(--pitz-klein); font-weight: 600; }
+.kd-streep { width: 28px; height: 6px; border-radius: 3px; background: var(--z); }
+.kd-plaatsen { max-width: 20ch; margin-top: auto; font-weight: 800; font-size: clamp(22px, 2vw, 32px); line-height: 1.1; letter-spacing: -.03em; }
+.kd-nr { margin-top: 12px; align-self: flex-start; font-weight: 800; font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.kd:hover .kd-bol { transform: rotate(25deg) scale(1.08); }
+/* C1: hover wordt rood, zoals de open rij in "Dit kan je bij Pitz" */
+.vd1 .kd:hover { background: var(--pitz-rood); color: var(--pitz-creme); }
+.vd1 .kd:hover .kd-streep { box-shadow: 0 0 0 2px var(--pitz-creme); }
+/* C2: zachte tint van de zonekleur */
+.vd2 .kd { background: color-mix(in srgb, var(--z) 16%, var(--pitz-creme)); }
+.vd2 .kd:hover { background: color-mix(in srgb, var(--z) 32%, var(--pitz-creme)); }
+.vd2 .kd-streep { display: none; }
+@media (max-width: 900px) { .vd { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .vd { grid-template-columns: 1fr; } .kd { min-height: 230px; } .kd-bol { width: 150px; } }
+@media (prefers-reduced-motion: reduce) { .kd, .kd-bol { transition: none; } }
+</style>
+</head>
+<body>
+
+<p class="uitleg"><b>Voorstel C1</b> · mozaïek, maar rustig: crème tegels met fijne lijnen ertussen. Enkel een kleurstreepje en het bolletje dragen de zonekleur. Hover: tegel wordt rood, zoals elders op de site.</p>
+<section class="vk">
+      <div class="vk-kop wrap">
+        <h2 class="l">Net te laat voor de ijskar?</h2>
+        <p class="s base">Elke ijskar rijdt in een eigen zone. Zoek je gemeente en bel hem rechtstreeks.</p>
+      </div>
+      <div class="vd vd1">
+        <a class="kd zone-groen" href="tel:+32485308207">
+          <img class="kd-bol" src="../assets/img/smaken/pistache.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone groen</span>
+          <span class="kd-plaatsen">Stekene centrum, Hellestraat</span>
+          <span class="kd-nr">0485 30 82 07</span>
+        </a>
+        <a class="kd zone-blauw" href="tel:+32498938891">
+          <img class="kd-bol" src="../assets/img/smaken/smurf.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone blauw</span>
+          <span class="kd-plaatsen">Kemzeke, Sint-Pauwels, De Klinge, Meerdonk</span>
+          <span class="kd-nr">0498 93 88 91</span>
+        </a>
+        <a class="kd zone-oranje" href="tel:+32498938890">
+          <img class="kd-bol" src="../assets/img/smaken/mango.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone oranje</span>
+          <span class="kd-plaatsen">Groot Hulst</span>
+          <span class="kd-nr">0498 93 88 90</span>
+        </a>
+        <a class="kd zone-rood" href="tel:+32485307981">
+          <img class="kd-bol" src="../assets/img/smaken/framboos.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone rood</span>
+          <span class="kd-plaatsen">Puivelde, Belsele, Sinaai</span>
+          <span class="kd-nr">0485 30 79 81</span>
+        </a>
+        <a class="kd zone-geel" href="tel:+32485307714">
+          <img class="kd-bol" src="../assets/img/smaken/citroen.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone geel</span>
+          <span class="kd-plaatsen">Eksaarde, Moerbeke, Klein-Sinaai</span>
+          <span class="kd-nr">0485 30 77 14</span>
+        </a>
+        <a class="kd zone-paars" href="tel:+32485307677">
+          <img class="kd-bol" src="../assets/img/smaken/bosvruchten.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone paars</span>
+          <span class="kd-plaatsen">Sint-Gillis-Waas centrum, Verrebroek, Nieuw-Namen, Kieldrecht</span>
+          <span class="kd-nr">0485 30 76 77</span>
+        </a>
+      </div>
+<p class="s vk-noot wrap">Verder dan 2 km, of op een feest of evenement? Dan kan de ijskar niet altijd terugkeren.</p>
+</section>
+
+<p class="uitleg"><b>Voorstel C2</b> · zelfde mozaïek, met een heel zachte tint van de zonekleur per tegel. Kleur herkenbaar, maar geen kleurboek.</p>
+<section class="vk">
+      <div class="vk-kop wrap">
+        <h2 class="l">Net te laat voor de ijskar?</h2>
+        <p class="s base">Elke ijskar rijdt in een eigen zone. Zoek je gemeente en bel hem rechtstreeks.</p>
+      </div>
+      <div class="vd vd2">
+        <a class="kd zone-groen" href="tel:+32485308207">
+          <img class="kd-bol" src="../assets/img/smaken/pistache.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone groen</span>
+          <span class="kd-plaatsen">Stekene centrum, Hellestraat</span>
+          <span class="kd-nr">0485 30 82 07</span>
+        </a>
+        <a class="kd zone-blauw" href="tel:+32498938891">
+          <img class="kd-bol" src="../assets/img/smaken/smurf.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone blauw</span>
+          <span class="kd-plaatsen">Kemzeke, Sint-Pauwels, De Klinge, Meerdonk</span>
+          <span class="kd-nr">0498 93 88 91</span>
+        </a>
+        <a class="kd zone-oranje" href="tel:+32498938890">
+          <img class="kd-bol" src="../assets/img/smaken/mango.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone oranje</span>
+          <span class="kd-plaatsen">Groot Hulst</span>
+          <span class="kd-nr">0498 93 88 90</span>
+        </a>
+        <a class="kd zone-rood" href="tel:+32485307981">
+          <img class="kd-bol" src="../assets/img/smaken/framboos.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone rood</span>
+          <span class="kd-plaatsen">Puivelde, Belsele, Sinaai</span>
+          <span class="kd-nr">0485 30 79 81</span>
+        </a>
+        <a class="kd zone-geel" href="tel:+32485307714">
+          <img class="kd-bol" src="../assets/img/smaken/citroen.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone geel</span>
+          <span class="kd-plaatsen">Eksaarde, Moerbeke, Klein-Sinaai</span>
+          <span class="kd-nr">0485 30 77 14</span>
+        </a>
+        <a class="kd zone-paars" href="tel:+32485307677">
+          <img class="kd-bol" src="../assets/img/smaken/bosvruchten.webp" alt="" loading="lazy">
+          <span class="kd-kleur"><span class="kd-streep" aria-hidden="true"></span>Zone paars</span>
+          <span class="kd-plaatsen">Sint-Gillis-Waas centrum, Verrebroek, Nieuw-Namen, Kieldrecht</span>
+          <span class="kd-nr">0485 30 76 77</span>
+        </a>
+      </div>
+<p class="s vk-noot wrap">Verder dan 2 km, of op een feest of evenement? Dan kan de ijskar niet altijd terugkeren.</p>
+</section>
+
+<p class="uitleg"><b>Ter vergelijking: C zoals eerst</b> · mozaïek van 3 x 2 tegels zonder tussenruimte, met een groot bolletje ijs dat uit de hoek komt. Speelser.</p>
+<section class="vk">
+      <div class="vk-kop wrap">
+        <h2 class="l">Net te laat voor de ijskar?</h2>
+        <p class="s base">Elke ijskar rijdt in een eigen zone. Zoek je gemeente en bel hem rechtstreeks.</p>
+      </div>
+      <div class="vc">
+        <a class="kc zone-groen" href="tel:+32485308207">
+          <img class="kc-bol" src="../assets/img/smaken/pistache.webp" alt="" loading="lazy">
+          <span class="kc-kleur">Zone groen</span>
+          <span class="kc-plaatsen">Stekene centrum, Hellestraat</span>
+          <span class="kc-nr">0485 30 82 07</span>
+        </a>
+        <a class="kc zone-blauw" href="tel:+32498938891">
+          <img class="kc-bol" src="../assets/img/smaken/smurf.webp" alt="" loading="lazy">
+          <span class="kc-kleur">Zone blauw</span>
+          <span class="kc-plaatsen">Kemzeke, Sint-Pauwels, De Klinge, Meerdonk</span>
+          <span class="kc-nr">0498 93 88 91</span>
+        </a>
+        <a class="kc zone-oranje" href="tel:+32498938890">
+          <img class="kc-bol" src="../assets/img/smaken/mango.webp" alt="" loading="lazy">
+          <span class="kc-kleur">Zone oranje</span>
+          <span class="kc-plaatsen">Groot Hulst</span>
+          <span class="kc-nr">0498 93 88 90</span>
+        </a>
+        <a class="kc zone-rood" href="tel:+32485307981">
+          <img class="kc-bol" src="../assets/img/smaken/framboos.webp" alt="" loading="lazy">
+          <span class="kc-kleur">Zone rood</span>
+          <span class="kc-plaatsen">Puivelde, Belsele, Sinaai</span>
+          <span class="kc-nr">0485 30 79 81</span>
+        </a>
+        <a class="kc zone-geel" href="tel:+32485307714">
+          <img class="kc-bol" src="../assets/img/smaken/citroen.webp" alt="" loading="lazy">
+          <span class="kc-kleur">Zone geel</span>
+          <span class="kc-plaatsen">Eksaarde, Moerbeke, Klein-Sinaai</span>
+          <span class="kc-nr">0485 30 77 14</span>
+        </a>
+        <a class="kc zone-paars" href="tel:+32485307677">
+          <img class="kc-bol" src="../assets/img/smaken/bosvruchten.webp" alt="" loading="lazy">
+          <span class="kc-kleur">Zone paars</span>
+          <span class="kc-plaatsen">Sint-Gillis-Waas centrum, Verrebroek, Nieuw-Namen, Kieldrecht</span>
+          <span class="kc-nr">0485 30 76 77</span>
+        </a>
+      </div>
+<p class="s vk-noot wrap">Verder dan 2 km, of op een feest of evenement? Dan kan de ijskar niet altijd terugkeren.</p>
+</section>
+
+</body>
+</html>

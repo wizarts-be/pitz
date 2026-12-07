@@ -71,15 +71,20 @@ voorbeeldbeelden op staan: de meta-tag `robots` in index.html weghalen bij liveg
 De versies B (oud logo), C (zwart) en D (chic) en de A/B-schakelaar staan niet meer op main.
 We bouwen verder op versie A. De andere versies zijn bewaard op de branch `versies-abcd`.
 
-## Seizoenspagina (voorstel, `seizoen/`)
-Aparte pagina naast de huidige site (die blijft ongewijzigd): https://wizarts-be.github.io/pitz/seizoen/
-Zelfde inhoud als versie A, maar volgorde en hoofdboodschap volgen het seizoen.
-- Zomer (1 maart - 30 september): hero "De ijskar komt naar jou", meteen de live kaart, dan ijskar huren en reviews.
-  Knop rechtsboven: "Reserveer een ijskar".
-- Winter (1 oktober - eind februari): hero "IJstaarten uit eigen atelier", ijstaarten-blok, automaat 24/7, aanbod met winkel
-  bovenaan. Geen kaart, maar een balk "De ijskarren rijden weer vanaf 1 maart"; ijskar op je feest onderaan.
-  Knop rechtsboven: "Bestel een ijstaart".
-- Bekijken: `?seizoen=zomer` of `?seizoen=winter`, of de schakelaar linksonder (weghalen bij livegang).
-- Bestanden: `seizoen/index.html` (eigen kopie van index.html) + `seizoen/seizoen.css`. Gebruikt verder de gedeelde assets.
-  Wijzigingen aan teksten in index.html dus ook hier doen.
+## Zomer en winter (op de homepage)
+De homepage past zich aan het seizoen aan. Zomer = 1 maart t/m 30 september, anders winter.
+Script in `<head>` van index.html zet `zomer` of `winter` op `<html>`; een script onderaan haalt de
+elementen van het andere seizoen weg (`data-seizoen`) en zet de secties in de juiste volgorde. Stijl: `assets/css/seizoen.css`.
+- Zomer: hero "De ijskar komt naar jou", live kaart, "Net te laat voor de ijskar?" (zones), ijskar huren, reviews.
+- Winter: hero "IJstaarten uit eigen atelier", ijstaarten-blok, automaat 24/7, aanbod met winkel bovenaan,
+  balk "De ijskarren rijden weer vanaf 1 maart", ijskar op je feest onderaan. Geen kaart.
+- PREVIEW: knop "voorbeeld Zomer / Winter" linksonder (of `?seizoen=zomer` / `?seizoen=winter`). Weghalen bij livegang:
+  het stukje "preview-schakelaar" in het script onderaan index.html en `.seizoen-knop` in seizoen.css.
+- De versie zonder seizoenen staat op de branch `versie-a-zonder-seizoen`.
 - Winterfoto's (chocolade gieten, framboos) zijn voorbeeldbeelden: een echte ijstaartfoto nodig.
+
+## IJskar-zones (zomer)
+"Net te laat voor de ijskar?": 6 tegels met de rechtstreekse gsm-nummers per zone, uit de flyer van Pitz
+(kleurzones groen, blauw, oranje, rood, geel, paars). Elke tegel = belknop. Kleur als zachte tint + bol in die kleur.
+Na te vragen: nummers nog actueel? Groot Hulst (NL) erbij? 03 789 28 38 is voor feesten.
+Ontwerpvoorstellen: `voorstellen/zones.html` (gekozen: C2).

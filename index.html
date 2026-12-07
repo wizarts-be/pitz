@@ -14,6 +14,20 @@
 <link rel="preload" href="assets/img/hero-schep.jpg" as="image">
 <link rel="stylesheet" href="assets/css/tokens.css?v=23">
 <link rel="stylesheet" href="assets/css/style.css?v=23">
+<link rel="stylesheet" href="assets/css/seizoen.css?v=15">
+<script>
+/* Seizoen: zomer = 1 maart t/m 30 september (ijskarren rijden), anders winter (winkel en ijstaarten).
+   Voorbeeld forceren: ?seizoen=zomer of ?seizoen=winter. */
+(() => {
+  const q = new URLSearchParams(location.search).get('seizoen');
+  const m = new Date().getMonth();
+  const zomer = q === 'zomer' ? true : q === 'winter' ? false : m >= 2 && m <= 8;
+  document.documentElement.classList.add(zomer ? 'zomer' : 'winter');
+  window.PITZ = window.PITZ || {};
+  // site.js en kaart.js lezen PITZ.seizoen; vastzetten zodat site.js het niet overschrijft
+  Object.defineProperty(PITZ, 'seizoen', { get: () => zomer, set() {}, enumerable: true });
+})();
+</script>
 <script src="assets/js/site.js?v=23" defer></script>
 <script src="assets/js/smaken.js?v=23" defer></script>
 <script src="assets/js/kaart.js?v=23" defer></script>
@@ -30,16 +44,19 @@
   </a>
   <div class="nav-right">
     <nav class="nav-links" aria-label="Hoofdmenu">
+      <a href="#ijskar" data-seizoen="zomer">IJskar live</a>
+      <a href="#feest" data-seizoen="zomer">IJskar huren</a>
+      <a href="#ijstaarten" data-seizoen="winter">IJstaarten</a>
+      <a href="#automaat" data-seizoen="winter">Winkel</a>
       <a href="#smaken">Smaken</a>
-      <a href="#ijskar">IJskar live</a>
-      <a href="#feest">Feesten</a>
-      <a href="#verhaal">Ons verhaal</a>
+      <a href="#feest" data-seizoen="winter">Feesten</a>
       <a href="#contact">Contact</a>
       <span class="nav-dot" aria-hidden="true"></span>
     </nav>
     <div class="nav-actions">
       <a class="nav-call" href="tel:+3237892838" aria-label="Bel ons op 03 789 28 38"><span class="nav-call-n">03 789 28 38</span><span class="nav-call-s">Bel ons</span></a>
-      <a class="btn nav-shop" href="https://pitz-ijs.be/online-ijs-bestellen/">Bestel online</a>
+      <a class="btn nav-shop" href="https://pitz-ijs.be/ijskar-op-locatie-feesten#ijskar-huren" data-seizoen="zomer">Reserveer een ijskar</a>
+      <a class="btn nav-shop" href="https://pitz-ijs.be/ambachtelijk-ijs/ijstaart-bestellen/" data-seizoen="winter">Bestel een ijstaart</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu openen">
         <span></span><span></span>
       </button>
@@ -50,14 +67,17 @@
 <!-- Mobiel menu: rood vlak, grote letters -->
 <div class="menu" id="menu" hidden>
   <nav class="menu-links" aria-label="Menu">
+    <a href="#ijskar" data-seizoen="zomer">IJskar live</a>
+    <a href="#feest" data-seizoen="zomer">IJskar huren</a>
+    <a href="#ijstaarten" data-seizoen="winter">IJstaarten</a>
+    <a href="#automaat" data-seizoen="winter">Winkel</a>
     <a href="#smaken">Smaken</a>
-    <a href="#ijskar">IJskar live</a>
-    <a href="#feest">Feesten</a>
-    <a href="#verhaal">Ons verhaal</a>
+    <a href="#feest" data-seizoen="winter">Feesten</a>
     <a href="#contact">Contact</a>
   </nav>
   <div class="menu-foot">
-    <a class="btn inv" href="https://pitz-ijs.be/online-ijs-bestellen/">Bestel online</a>
+    <a class="btn inv" href="https://pitz-ijs.be/ijskar-op-locatie-feesten#ijskar-huren" data-seizoen="zomer">Reserveer een ijskar</a>
+    <a class="btn inv" href="https://pitz-ijs.be/ambachtelijk-ijs/ijstaart-bestellen/" data-seizoen="winter">Bestel een ijstaart</a>
     <a class="link" href="tel:+3237892838">Bel 03 789 28 38</a>
   </div>
 </div>
@@ -67,23 +87,34 @@
   <!-- ============ HERO ============ -->
   <section class="hero" id="top" aria-labelledby="hero-t">
     <div class="hero-pic reveal in">
-      <img class="cover" src="assets/img/hero-schep.jpg" alt="Een bol roomijs op een ijsschep" fetchpriority="high">
+      <img class="cover" src="assets/img/hero-schep.jpg" alt="Een bol roomijs op een ijsschep" fetchpriority="high" data-seizoen="zomer">
+      <img class="cover" src="assets/img/choco-giet.jpg" alt="Koen giet chocolade in het atelier" fetchpriority="high" data-seizoen="winter">
       <img class="pic-word" src="assets/logo/pitz-woordmerk-creme.svg" alt="" aria-hidden="true" width="2140" height="687">
     </div>
 
     <div class="hero-txt">
-      <h1 class="l hero-h" id="hero-t"><span class="word">Vers gedraaid</span><br><span class="word later">in Stekene.</span></h1>
-      <p class="hero-sub">Ambachtelijk roomijs uit ons eigen atelier in Stekene. Met natuurlijke producten, elke dag vers gedraaid.</p>
-
-      <div class="actions hero-cta">
-        <a class="btn" href="https://pitz-ijs.be/online-ijs-bestellen/">Bestel online</a>
-        <a class="link" href="tel:+3237892838">Bel 03 789 28 38</a>
+      <div class="hero-blok" data-seizoen="zomer">
+        <h1 class="l hero-h" id="hero-t"><span class="word">De ijskar</span><br><span class="word later">komt naar jou.</span></h1>
+        <p class="hero-sub">Van maart tot september rijden onze 6 ijskarren door het Waasland. Volg ze live, of huur er een voor je feest.</p>
+        <div class="actions hero-cta">
+          <a class="btn" href="#ijskar">Volg de ijskar</a>
+          <a class="link" href="#feest">Huur een ijskar voor je feest</a>
+        </div>
+      </div>
+      <div class="hero-blok" data-seizoen="winter">
+        <h1 class="l hero-h" id="hero-t-w"><span class="word">IJstaarten uit</span><br><span class="word later">eigen atelier.</span></h1>
+        <p class="hero-sub">Haal je ijstaart en ijs in onze winkel in Stekene. Winkel dicht? De ijsautomaat is 24/7 open.</p>
+        <div class="actions hero-cta">
+          <a class="btn" href="https://pitz-ijs.be/ambachtelijk-ijs/ijstaart-bestellen/">Bestel een ijstaart</a>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Bettestraat+12+9190+Stekene">Route naar de winkel</a>
+        </div>
+        <p class="hero-uren">Wo-vr 10-12u en 13u30-18u · Za 10-17u · Automaat 24/7</p>
       </div>
     </div>
   </section>
 
   <!-- ============ VERS GEDRAAID (ontwerp designer) ============ -->
-  <section class="red" aria-label="Vers gedraaid">
+  <section class="red" id="vers" aria-label="Vers gedraaid">
     <div class="txt">
       <p class="s w-340">Schepijs, ijstaarten en frisco's maken we zelf, in ons atelier in Stekene.</p>
       <div class="stack">
@@ -105,7 +136,7 @@
         <details class="kan-rij" name="aanbod" open>
           <summary><h3>IJskar aan huis</h3><span class="kan-tag" hidden>vanaf 1 maart</span><span class="kan-plus" aria-hidden="true"></span></summary>
           <div class="kan-meer">
-            <p class="s base">Van 1 maart tot 30 september rijden zes ijskarren door het Waasland. Is er een op maximaal 2 km van jou? Bel hem via de live kaart, geef je adres en hij komt langs.</p>
+            <p class="s base">Van 1 maart tot 30 september rijden zes ijskarren door het Waasland. Is er een op maximaal 2 km van jou? Bel de ijskar van jouw zone rechtstreeks, geef je adres en hij komt langs.</p>
             <div class="actions"><a class="btn inv" href="#ijskar">Volg de ijskar</a></div>
             <img class="kan-bol" src="assets/img/smaken/pistache.webp" alt="" loading="lazy">
           </div>
@@ -169,7 +200,7 @@
   </section>
 
   <!-- ============ USP: verhaal met beeld in de zin ============ -->
-  <section class="usp band" aria-labelledby="usp-t">
+  <section class="usp band" id="usp" aria-labelledby="usp-t">
     <div class="wrap usp-in">
       <h2 class="l usp-h rise" id="usp-t">
         Sinds 1995 vers gedraaid
@@ -192,13 +223,13 @@
   </section>
 
   <!-- ============ IJSKAR LIVE ============ -->
-  <section class="ijskar tone" id="ijskar" aria-labelledby="ijskar-t">
+  <section class="ijskar tone" id="ijskar" data-seizoen="zomer" aria-labelledby="ijskar-t">
     <div class="wrap ijskar-head">
       <div class="stack-sm">
         <h2 class="l rise" id="ijskar-t">Waar is de ijskar nu?</h2>
-        <p class="s base w-420 rise d1">Van 1 maart tot 30 september rijden onze 6 ijskarren bij mooi weer elke dag uit. Is er een in jouw gemeente, op maximaal 2 km? Tik op de dichtstbijzijnde ijskar, bel en geef je adres. Dan komt hij bij je langs.</p>
+        <p class="s base w-420 rise d1">Van 1 maart tot 30 september rijden onze 6 ijskarren bij mooi weer elke dag uit. Is er een in jouw gemeente, op maximaal 2 km? Kijk op de kaart waar ze rijden en bel de ijskar van jouw zone. Dan komt hij bij je langs.</p>
       </div>
-      <a class="btn rise d2" href="tel:+3237892838">Bel 03 789 28 38</a>
+      <a class="btn rise d2" href="#zones">Zoek je ijskar</a>
     </div>
 
     <div class="kaart-live reveal" id="kaart-live">
@@ -216,13 +247,80 @@
       </div>
       <p class="kaart-chip" id="kaart-chip" hidden>Voorbeeldkaart. De live posities verschijnen op pitz-ijs.be.</p>
     </div>
+    <!-- Rechtstreekse nummers per ijskar (bron: flyer van Pitz). Mozaïek, tint per zonekleur. -->
+    <div class="zones" id="zones">
+      <div class="wrap zones-kop">
+        <h3 class="l rise">Net te laat voor de ijskar?</h3>
+        <p class="s base rise d1">Elke ijskar rijdt in een eigen zone. Zoek je gemeente en bel hem rechtstreeks.</p>
+      </div>
+      <div class="zone-mozaiek">
+        <a class="zone-tegel zone-groen" href="tel:+32485308207" aria-label="Bel de ijskar van zone groen (Stekene centrum, Hellestraat): 0485 30 82 07">
+          <img class="zone-bol" src="assets/img/smaken/pistache.webp" alt="" loading="lazy">
+          <span class="zone-naam">Zone groen</span>
+          <span class="zone-plaatsen">Stekene centrum, Hellestraat</span>
+          <span class="zone-nr">0485 30 82 07</span>
+        </a>
+        <a class="zone-tegel zone-blauw" href="tel:+32498938891" aria-label="Bel de ijskar van zone blauw (Kemzeke, Sint-Pauwels, De Klinge, Meerdonk): 0498 93 88 91">
+          <img class="zone-bol" src="assets/img/smaken/smurf.webp" alt="" loading="lazy">
+          <span class="zone-naam">Zone blauw</span>
+          <span class="zone-plaatsen">Kemzeke, Sint-Pauwels, De Klinge, Meerdonk</span>
+          <span class="zone-nr">0498 93 88 91</span>
+        </a>
+        <a class="zone-tegel zone-oranje" href="tel:+32498938890" aria-label="Bel de ijskar van zone oranje (Groot Hulst): 0498 93 88 90">
+          <img class="zone-bol" src="assets/img/smaken/mango.webp" alt="" loading="lazy">
+          <span class="zone-naam">Zone oranje</span>
+          <span class="zone-plaatsen">Groot Hulst</span>
+          <span class="zone-nr">0498 93 88 90</span>
+        </a>
+        <a class="zone-tegel zone-rood" href="tel:+32485307981" aria-label="Bel de ijskar van zone rood (Puivelde, Belsele, Sinaai): 0485 30 79 81">
+          <img class="zone-bol" src="assets/img/smaken/framboos.webp" alt="" loading="lazy">
+          <span class="zone-naam">Zone rood</span>
+          <span class="zone-plaatsen">Puivelde, Belsele, Sinaai</span>
+          <span class="zone-nr">0485 30 79 81</span>
+        </a>
+        <a class="zone-tegel zone-geel" href="tel:+32485307714" aria-label="Bel de ijskar van zone geel (Eksaarde, Moerbeke, Klein-Sinaai): 0485 30 77 14">
+          <img class="zone-bol" src="assets/img/smaken/citroen.webp" alt="" loading="lazy">
+          <span class="zone-naam">Zone geel</span>
+          <span class="zone-plaatsen">Eksaarde, Moerbeke, Klein-Sinaai</span>
+          <span class="zone-nr">0485 30 77 14</span>
+        </a>
+        <a class="zone-tegel zone-paars" href="tel:+32485307677" aria-label="Bel de ijskar van zone paars (Sint-Gillis-Waas centrum, Verrebroek, Nieuw-Namen, Kieldrecht): 0485 30 76 77">
+          <img class="zone-bol" src="assets/img/smaken/bosvruchten.webp" alt="" loading="lazy">
+          <span class="zone-naam">Zone paars</span>
+          <span class="zone-plaatsen">Sint-Gillis-Waas centrum, Verrebroek, Nieuw-Namen, Kieldrecht</span>
+          <span class="zone-nr">0485 30 76 77</span>
+        </a>
+      </div>
+      <p class="s zone-let wrap">Verder dan 2 km, of op een feest of evenement? Dan kan de ijskar niet altijd terugkeren.</p>
+    </div>
+  </section>
+
+  <!-- ============ WINTER: IJSTAARTEN ============ -->
+  <section class="feest taart" id="ijstaarten" aria-labelledby="taart-t" data-seizoen="winter">
+    <div class="feest-txt">
+      <h2 class="l rise" id="taart-t">IJstaarten<br>voor de feesten.</h2>
+      <p class="s base">Op maat, uit eigen atelier. Ook het traditionele ijslammetje voor de communie. Je haalt je ijstaart altijd af in de winkel in Stekene: ze is te fragiel om mee te rijden.</p>
+      <div class="actions">
+        <a class="btn" href="https://pitz-ijs.be/ambachtelijk-ijs/ijstaart-bestellen/">Bestel een ijstaart</a>
+        <a class="link" href="https://pitz-ijs.be/wp-content/uploads/2026/11/folder-kerst-2026-2027.pdf">Feestfolder</a>
+      </div>
+    </div>
+    <div class="feest-pic frame reveal para"><img class="cover" src="assets/img/framboos.jpg" alt="Vers gedraaid framboosijs" loading="lazy"></div>
+  </section>
+
+  <!-- ============ WINTER: IJSKARBALK ============ -->
+  <section class="ijskar-balk" id="ijskar-balk" aria-label="IJskarren" data-seizoen="winter">
+    <div class="wrap balk-in">
+      <p class="m">De ijskarren rijden weer vanaf 1 maart.</p>
+      <a class="link" href="#feest">Al een feest gepland? Reserveer nu</a>
+    </div>
   </section>
 
   <!-- ============ FEEST ============ -->
   <section class="feest" id="feest" aria-labelledby="feest-t">
     <div class="feest-txt">
       <h2 class="l rise" id="feest-t">Een ijskar<br>op je feest?</h2>
-      <p class="s base">Trouw, communie, verjaardag of bedrijfsfeest: onze ijskarren rijden ook naar jou. Vanaf 40 euro betaal je geen extra kosten in onze vaste regio. Reserveren kan voor feesten van 1 maart tot 30 september, tot een dag op voorhand.</p>
+      <p class="s base">Trouw, communie, verjaardag of bedrijfsfeest: onze ijskarren rijden ook naar jou. Vanaf 40 euro betaal je geen extra kosten in onze vaste regio. Reserveren kan voor feesten van 1 maart tot 30 september, tot een dag op voorhand: online, via <a href="tel:+3237892838">03 789 28 38</a> of <a href="mailto:info@pitzijs.be">info@pitzijs.be</a>.</p>
       <div class="actions">
         <a class="btn" href="https://pitz-ijs.be/ijskar-op-locatie-feesten#ijskar-huren">Reserveer voor je feest</a>
         <a class="link" href="https://pitz-ijs.be/wp-content/uploads/2026/02/Prijzen-Pitz-ijswagens-2026.pdf">Prijslijst 2026</a>
@@ -276,7 +374,7 @@
   </section>
 
   <!-- ============ GOED OM TE WETEN ============ -->
-  <section class="weten band" aria-labelledby="weten-t">
+  <section class="weten band" id="weten" data-seizoen="zomer" aria-labelledby="weten-t">
     <div class="wrap weten-in">
       <h2 class="l rise" id="weten-t">Goed om<br>te weten.</h2>
       <dl class="info">
@@ -304,7 +402,7 @@
   </section>
 
   <!-- ============ 24/7 (ontwerp designer) ============ -->
-  <section class="red" aria-label="IJsautomaat 24/7">
+  <section class="red" id="automaat" aria-label="IJsautomaat 24/7">
     <div class="txt">
       <p class="s w-340">Ook als de winkel dicht is: aan onze ijsautomaat in Stekene vind je potjes ijs, Jummie Jars en huisgemaakte frisco's.</p>
       <div class="stack">
@@ -355,8 +453,27 @@
 <!-- Mobiel: bellen en ijskar altijd binnen duimbereik -->
 <div class="mbar" id="mbar">
   <a class="btn" href="tel:+3237892838">Bel ons</a>
-  <a class="link" href="#ijskar">Volg de ijskar</a>
+  <a class="link" href="#ijskar" data-seizoen="zomer">Volg de ijskar</a>
+  <a class="link" href="https://pitz-ijs.be/ambachtelijk-ijs/ijstaart-bestellen/" data-seizoen="winter">Bestel een ijstaart</a>
 </div>
 
+<script>
+(() => {
+  const zomer = PITZ.seizoen;
+  document.querySelectorAll(zomer ? '[data-seizoen="winter"]' : '[data-seizoen="zomer"]').forEach((el) => el.remove());
+  const volgorde = zomer
+    ? ['top', 'ijskar', 'feest', 'reviews', 'weten', 'aanbod', 'smaken', 'vers', 'usp', 'verhaal', 'automaat']
+    : ['top', 'ijstaarten', 'automaat', 'aanbod', 'smaken', 'vers', 'usp', 'reviews', 'verhaal', 'ijskar-balk', 'feest'];
+  const main = document.getElementById('main');
+  volgorde.forEach((id) => { const s = document.getElementById(id); if (s) main.appendChild(s); });
+  if (!zomer) document.getElementById('hero-t-w').id = 'hero-t';
+  // preview-schakelaar
+  const p = document.createElement('nav');
+  p.className = 'seizoen-knop';
+  p.setAttribute('aria-label', 'Voorbeeld seizoen');
+  p.innerHTML = '<span>voorbeeld</span><a href="?seizoen=zomer"' + (zomer ? ' aria-current="true"' : '') + '>Zomer</a><a href="?seizoen=winter"' + (zomer ? '' : ' aria-current="true"') + '>Winter</a>';
+  document.body.appendChild(p);
+})();
+</script>
 </body>
 </html>

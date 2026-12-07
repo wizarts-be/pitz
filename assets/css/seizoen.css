@@ -1,0 +1,92 @@
+/* PITZ - zomer/winter. Bovenop style.css.
+   Het seizoen staat als klasse op <html> (zie het script in <head>). */
+
+/* geen flits van het andere seizoen voor het script de elementen weghaalt */
+html.zomer [data-seizoen="winter"],
+html.winter [data-seizoen="zomer"] { display: none !important; }
+
+/* hero: één blok tekst per seizoen */
+.hero-blok { display: contents; }
+.hero-uren { margin: 0; font-size: var(--pitz-klein); font-weight: var(--pitz-gewicht-link); animation: opkomen 1s var(--pitz-ease) .6s both; }
+html.winter .hero-pic .cover { object-position: 50% 15%; }
+/* het crème woordmerk is gemaakt voor de donkere zomerfoto; op een lichte winterfoto valt het weg */
+html.winter .hero-pic .pic-word { display: none; }
+
+/* winter: ijstaarten links tekst, rechts foto (zelfde opbouw als feest) */
+.taart { background: var(--pitz-creme); }
+
+/* winter: smalle balk dat de ijskarren vanaf 1 maart rijden */
+.ijskar-balk { background: var(--pitz-zand); padding-block: clamp(36px, 4vw, 56px); }
+.balk-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
+.balk-in .m { margin: 0; font-weight: 800; font-size: var(--pitz-m); line-height: 1.05; letter-spacing: -.03em; }
+
+/* winter: feest compacter */
+html.winter .feest-pic { min-height: 440px; }
+@media (max-width: 860px) { html.winter .feest-pic { height: 50vh; } }
+
+/* menu: langere knop rechts, links niet laten krimpen */
+.nav-links a { flex: none; white-space: nowrap; }
+/* de seizoensknop rechts is langer dan "Bestel online": nummer pas tonen als er plaats is */
+@media (min-width: 1101px) and (max-width: 1440px) { .nav-call { display: none; } }
+
+/* =========================================================
+   NET TE LAAT VOOR DE IJSKAR? Mozaïek van 3 x 2 tegels van rand tot rand,
+   elke tegel een zachte tint van de zonekleur (zoals op het kaartje), een bol in die kleur.
+   Elke tegel is één belknop.
+   ========================================================= */
+:root {
+  --zone-groen: #3E8E4F;  --zone-blauw: #3767B5; --zone-oranje: #E58A2F;
+  --zone-rood: var(--pitz-rood); --zone-geel: #EDC23B; --zone-paars: #7B4A9E;
+}
+.zone-groen  { --z: var(--zone-groen); }
+.zone-blauw  { --z: var(--zone-blauw); }
+.zone-oranje { --z: var(--zone-oranje); }
+.zone-rood   { --z: var(--zone-rood); }
+.zone-geel   { --z: var(--zone-geel); }
+.zone-paars  { --z: var(--zone-paars); }
+
+.zones { padding-top: var(--pitz-sectie); }
+.zones-kop { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; margin-bottom: 48px; }
+.zones-kop .l { margin: 0; max-width: 12ch; overflow-wrap: break-word; min-width: 0; }
+.zones-kop .base { max-width: 34ch; }
+
+.zone-mozaiek { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--pitz-zand); }
+.zone-tegel {
+  position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 340px; padding: 32px; overflow: hidden;
+  background: color-mix(in srgb, var(--z) 16%, var(--pitz-creme)); color: var(--pitz-rood); text-decoration: none;
+  transition: background-color .4s ease;
+}
+.zone-tegel:hover { background: color-mix(in srgb, var(--z) 32%, var(--pitz-creme)); }
+.zone-tegel:focus-visible { outline: 3px solid var(--pitz-rood); outline-offset: -6px; }
+.zone-bol { position: absolute; right: -36px; top: -36px; width: 200px; height: auto; transition: transform .6s var(--pitz-ease-veer); }
+.zone-tegel:hover .zone-bol { transform: rotate(25deg) scale(1.08); }
+.zone-naam { position: relative; font-size: var(--pitz-klein); font-weight: 600; }
+.zone-plaatsen { position: relative; max-width: 20ch; margin-top: auto; font-weight: 800; font-size: clamp(22px, 2vw, 32px); line-height: 1.1; letter-spacing: -.03em; }
+.zone-nr { position: relative; margin-top: 12px; align-self: flex-start; font-weight: 800; font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.zone-let { padding-block: 24px var(--pitz-sectie); opacity: .8; }
+@media (max-width: 900px) { .zone-mozaiek { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .zone-mozaiek { grid-template-columns: 1fr; } .zone-tegel { min-height: 230px; } .zone-bol { width: 150px; } }
+@media (prefers-reduced-motion: reduce) { .zone-tegel, .zone-bol { transition: none; } }
+
+/* =========================================================
+   PREVIEW-HULPMIDDEL (geen onderdeel van de site): zomer/winter wisselen. Weghalen bij livegang.
+   Bewust anders dan de huisstijl, zodat het niet als functie van de site leest.
+   ========================================================= */
+:root {
+  --preview-vlak: #26282C; --preview-hover: #3A3D42; --preview-tekst: #E8EAED;
+  --preview-zacht: #9AA0A6; --preview-aan: #F4F4F2; --preview-schaduw: rgb(20 20 22 / .25);
+  --preview-font: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.seizoen-knop {
+  position: fixed; left: 16px; bottom: 16px; z-index: 60;
+  display: flex; align-items: center; gap: 4px; padding: 4px;
+  border-radius: 8px; background: var(--preview-vlak); color: var(--preview-tekst); box-shadow: 0 4px 16px var(--preview-schaduw);
+  font: 600 12px/1 var(--preview-font);
+}
+.seizoen-knop span { padding: 0 8px; color: var(--preview-zacht); }
+.seizoen-knop a { padding: 8px 12px; border-radius: 4px; color: var(--preview-tekst); text-decoration: none; }
+.seizoen-knop a:hover { background: var(--preview-hover); }
+.seizoen-knop a:focus-visible { outline: 2px solid var(--preview-aan); outline-offset: 2px; }
+.seizoen-knop a[aria-current] { background: var(--preview-aan); color: var(--preview-vlak); }
+@media (max-width: 760px) { .seizoen-knop { bottom: calc(80px + env(safe-area-inset-bottom)); left: 10px; } }
+@media print { .seizoen-knop { display: none; } }
