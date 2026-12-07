@@ -70,3 +70,16 @@ voorbeeldbeelden op staan: de meta-tag `robots` in index.html weghalen bij liveg
 ## Andere versies (B, C, D)
 De versies B (oud logo), C (zwart) en D (chic) en de A/B-schakelaar staan niet meer op main.
 We bouwen verder op versie A. De andere versies zijn bewaard op de branch `versies-abcd`.
+
+## Seizoenspagina (voorstel, `seizoen/`)
+Aparte pagina naast de huidige site (die blijft ongewijzigd): https://wizarts-be.github.io/pitz/seizoen/
+Zelfde inhoud als versie A, maar volgorde en hoofdboodschap volgen het seizoen.
+- Zomer (1 maart - 30 september): hero "De ijskar komt naar jou", meteen de live kaart, dan ijskar huren en reviews.
+  Knop rechtsboven: "Reserveer een ijskar".
+- Winter (1 oktober - eind februari): hero "IJstaarten uit eigen atelier", ijstaarten-blok, automaat 24/7, aanbod met winkel
+  bovenaan. Geen kaart, maar een balk "De ijskarren rijden weer vanaf 1 maart"; ijskar op je feest onderaan.
+  Knop rechtsboven: "Bestel een ijstaart".
+- Bekijken: `?seizoen=zomer` of `?seizoen=winter`, of de schakelaar linksonder (weghalen bij livegang).
+- Bestanden: `seizoen/index.html` (eigen kopie van index.html) + `seizoen/seizoen.css`. Gebruikt verder de gedeelde assets.
+  Wijzigingen aan teksten in index.html dus ook hier doen.
+- Winterfoto's (chocolade gieten, framboos) zijn voorbeeldbeelden: een echte ijstaartfoto nodig.
