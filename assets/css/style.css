@@ -433,3 +433,37 @@ button { font: inherit; color: inherit; }
   .red .txt { gap: 60px; min-height: 0; }
   .red .pic { min-height: 360px; }
 }
+
+/* =========================================================
+   MOBIEL: extra zorg (site wordt vooral op gsm gebruikt)
+   ========================================================= */
+.nw { white-space: nowrap; }
+
+/* kaart: op touch eerst tikken voor je ze kan bewegen, zodat scrollen nooit vastloopt */
+.kaart-lock {
+  position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: center;
+  padding: 16px; border: 0; background: transparent; cursor: pointer; font: inherit; color: var(--pitz-rood);
+}
+.kaart-lock span {
+  padding: 10px 16px; border-radius: var(--pitz-radius-knop); background: var(--pitz-creme);
+  font-size: var(--pitz-klein); font-weight: 700; box-shadow: 0 2px 12px rgba(0,0,0,.12);
+}
+
+@media (max-width: 760px) {
+  .kaart-live { height: 62svh; min-height: 380px; }
+
+  /* reviews: swipen in plaats van een lange stapel */
+  .review-lijst {
+    display: flex; gap: 12px; columns: auto; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--pitz-rand)); padding-inline: var(--pitz-rand); scroll-padding-inline: var(--pitz-rand);
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  }
+  .review-lijst::-webkit-scrollbar { display: none; }
+  .review { flex: 0 0 84%; margin: 0; scroll-snap-align: start; display: flex; }
+  .review figure { flex: 1; }
+  .review blockquote p { font-size: 17px; }
+
+  /* foto's iets lager, minder scrollen */
+  .feest-pic, .verhaal-pic { height: 56svh; }
+}
+.kaart-live #map { z-index: 0; } /* eigen stapel, zodat het tik-vlak en de winterkaart erboven blijven */

@@ -30,9 +30,8 @@ html.winter .feest-pic { min-height: 440px; }
 @media (min-width: 1101px) and (max-width: 1440px) { .nav-call { display: none; } }
 
 /* =========================================================
-   NET TE LAAT VOOR DE IJSKAR? Mozaïek van 3 x 2 tegels van rand tot rand,
-   elke tegel een zachte tint van de zonekleur (zoals op het kaartje), een bol in die kleur.
-   Elke tegel is één belknop.
+   ZONES: subtiele legende direct onder de kaart.
+   Bolletje in de zonekleur, gemeenten, rechtstreeks nummer. Elke rij is een belknop.
    ========================================================= */
 :root {
   --zone-groen: #3E8E4F;  --zone-blauw: #3767B5; --zone-oranje: #E58A2F;
@@ -45,28 +44,22 @@ html.winter .feest-pic { min-height: 440px; }
 .zone-geel   { --z: var(--zone-geel); }
 .zone-paars  { --z: var(--zone-paars); }
 
-.zones { padding-top: var(--pitz-sectie); }
-.zones-kop { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; margin-bottom: 48px; }
-.zones-kop .l { margin: 0; max-width: 12ch; overflow-wrap: break-word; min-width: 0; }
-.zones-kop .base { max-width: 34ch; }
-
-.zone-mozaiek { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--pitz-zand); }
-.zone-tegel {
-  position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 340px; padding: 32px; overflow: hidden;
-  background: color-mix(in srgb, var(--z) 16%, var(--pitz-creme)); color: var(--pitz-rood); text-decoration: none;
-  transition: background-color .4s ease;
+.zones { padding-block: 28px clamp(40px, 5vw, 72px); }
+.zones-kop { margin: 0 0 12px; font-weight: 600; }
+.zone-lijst { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+.zone-lijst a {
+  display: flex; align-items: baseline; gap: 10px; padding: 12px 0; min-height: 44px; box-sizing: border-box;
+  border-top: 1px solid color-mix(in srgb, var(--pitz-rood) 18%, transparent);
+  color: var(--pitz-rood); text-decoration: none; font-size: var(--pitz-klein);
 }
-.zone-tegel:hover { background: color-mix(in srgb, var(--z) 32%, var(--pitz-creme)); }
-.zone-tegel:focus-visible { outline: 3px solid var(--pitz-rood); outline-offset: -6px; }
-.zone-bol { position: absolute; right: -36px; top: -36px; width: 200px; height: auto; transition: transform .6s var(--pitz-ease-veer); }
-.zone-tegel:hover .zone-bol { transform: rotate(25deg) scale(1.08); }
-.zone-naam { position: relative; font-size: var(--pitz-klein); font-weight: 600; }
-.zone-plaatsen { position: relative; max-width: 20ch; margin-top: auto; font-weight: 800; font-size: clamp(22px, 2vw, 32px); line-height: 1.1; letter-spacing: -.03em; }
-.zone-nr { position: relative; margin-top: 12px; align-self: flex-start; font-weight: 800; font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.zone-let { padding-block: 24px var(--pitz-sectie); opacity: .8; }
-@media (max-width: 900px) { .zone-mozaiek { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .zone-mozaiek { grid-template-columns: 1fr; } .zone-tegel { min-height: 230px; } .zone-bol { width: 150px; } }
-@media (prefers-reduced-motion: reduce) { .zone-tegel, .zone-bol { transition: none; } }
+.zone-lijst a::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--z); transform: translateY(1px); }
+.zone-plaatsen { flex: 1; min-width: 0; opacity: .8; }
+.zone-nr { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.zone-lijst a:hover .zone-nr { text-decoration: underline; text-underline-offset: 3px; }
+.zone-lijst a:focus-visible { outline: 2px solid var(--pitz-rood); outline-offset: 2px; }
+.zone-let { margin: 12px 0 0; font-size: var(--pitz-klein); opacity: .6; }
+@media (max-width: 900px) { .zone-lijst { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .zone-lijst { grid-template-columns: 1fr; } }
 
 /* =========================================================
    PREVIEW-HULPMIDDEL (geen onderdeel van de site): zomer/winter wisselen. Weghalen bij livegang.

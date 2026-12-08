@@ -13,8 +13,8 @@
 <link rel="preload" href="assets/fonts/Archivo-variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/img/hero-schep.jpg" as="image">
 <link rel="stylesheet" href="assets/css/tokens.css?v=23">
-<link rel="stylesheet" href="assets/css/style.css?v=23">
-<link rel="stylesheet" href="assets/css/seizoen.css?v=15">
+<link rel="stylesheet" href="assets/css/style.css?v=24">
+<link rel="stylesheet" href="assets/css/seizoen.css?v=18">
 <script>
 /* Seizoen: zomer = 1 maart t/m 30 september (ijskarren rijden), anders winter (winkel en ijstaarten).
    Voorbeeld forceren: ?seizoen=zomer of ?seizoen=winter. */
@@ -30,7 +30,7 @@
 </script>
 <script src="assets/js/site.js?v=23" defer></script>
 <script src="assets/js/smaken.js?v=23" defer></script>
-<script src="assets/js/kaart.js?v=23" defer></script>
+<script src="assets/js/kaart.js?v=24" defer></script>
 </head>
 <body>
 
@@ -108,7 +108,7 @@
           <a class="btn" href="https://pitz-ijs.be/ambachtelijk-ijs/ijstaart-bestellen/">Bestel een ijstaart</a>
           <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Bettestraat+12+9190+Stekene">Route naar de winkel</a>
         </div>
-        <p class="hero-uren">Wo-vr 10-12u en 13u30-18u · Za 10-17u · Automaat 24/7</p>
+        <p class="hero-uren"><span class="nw">Wo-vr 10-12u en 13u30-18u</span> · <span class="nw">Za 10-17u</span> · <span class="nw">Automaat 24/7</span></p>
       </div>
     </div>
   </section>
@@ -247,51 +247,18 @@
       </div>
       <p class="kaart-chip" id="kaart-chip" hidden>Voorbeeldkaart. De live posities verschijnen op pitz-ijs.be.</p>
     </div>
-    <!-- Rechtstreekse nummers per ijskar (bron: flyer van Pitz). Mozaïek, tint per zonekleur. -->
-    <div class="zones" id="zones">
-      <div class="wrap zones-kop">
-        <h3 class="l rise">Net te laat voor de ijskar?</h3>
-        <p class="s base rise d1">Elke ijskar rijdt in een eigen zone. Zoek je gemeente en bel hem rechtstreeks.</p>
-      </div>
-      <div class="zone-mozaiek">
-        <a class="zone-tegel zone-groen" href="tel:+32485308207" aria-label="Bel de ijskar van zone groen (Stekene centrum, Hellestraat): 0485 30 82 07">
-          <img class="zone-bol" src="assets/img/smaken/pistache.webp" alt="" loading="lazy">
-          <span class="zone-naam">Zone groen</span>
-          <span class="zone-plaatsen">Stekene centrum, Hellestraat</span>
-          <span class="zone-nr">0485 30 82 07</span>
-        </a>
-        <a class="zone-tegel zone-blauw" href="tel:+32498938891" aria-label="Bel de ijskar van zone blauw (Kemzeke, Sint-Pauwels, De Klinge, Meerdonk): 0498 93 88 91">
-          <img class="zone-bol" src="assets/img/smaken/smurf.webp" alt="" loading="lazy">
-          <span class="zone-naam">Zone blauw</span>
-          <span class="zone-plaatsen">Kemzeke, Sint-Pauwels, De Klinge, Meerdonk</span>
-          <span class="zone-nr">0498 93 88 91</span>
-        </a>
-        <a class="zone-tegel zone-oranje" href="tel:+32498938890" aria-label="Bel de ijskar van zone oranje (Groot Hulst): 0498 93 88 90">
-          <img class="zone-bol" src="assets/img/smaken/mango.webp" alt="" loading="lazy">
-          <span class="zone-naam">Zone oranje</span>
-          <span class="zone-plaatsen">Groot Hulst</span>
-          <span class="zone-nr">0498 93 88 90</span>
-        </a>
-        <a class="zone-tegel zone-rood" href="tel:+32485307981" aria-label="Bel de ijskar van zone rood (Puivelde, Belsele, Sinaai): 0485 30 79 81">
-          <img class="zone-bol" src="assets/img/smaken/framboos.webp" alt="" loading="lazy">
-          <span class="zone-naam">Zone rood</span>
-          <span class="zone-plaatsen">Puivelde, Belsele, Sinaai</span>
-          <span class="zone-nr">0485 30 79 81</span>
-        </a>
-        <a class="zone-tegel zone-geel" href="tel:+32485307714" aria-label="Bel de ijskar van zone geel (Eksaarde, Moerbeke, Klein-Sinaai): 0485 30 77 14">
-          <img class="zone-bol" src="assets/img/smaken/citroen.webp" alt="" loading="lazy">
-          <span class="zone-naam">Zone geel</span>
-          <span class="zone-plaatsen">Eksaarde, Moerbeke, Klein-Sinaai</span>
-          <span class="zone-nr">0485 30 77 14</span>
-        </a>
-        <a class="zone-tegel zone-paars" href="tel:+32485307677" aria-label="Bel de ijskar van zone paars (Sint-Gillis-Waas centrum, Verrebroek, Nieuw-Namen, Kieldrecht): 0485 30 76 77">
-          <img class="zone-bol" src="assets/img/smaken/bosvruchten.webp" alt="" loading="lazy">
-          <span class="zone-naam">Zone paars</span>
-          <span class="zone-plaatsen">Sint-Gillis-Waas centrum, Verrebroek, Nieuw-Namen, Kieldrecht</span>
-          <span class="zone-nr">0485 30 76 77</span>
-        </a>
-      </div>
-      <p class="s zone-let wrap">Verder dan 2 km, of op een feest of evenement? Dan kan de ijskar niet altijd terugkeren.</p>
+    <!-- Rechtstreekse nummers per ijskar (bron: flyer van Pitz). Legende onder de kaart, bolletje in de zonekleur. -->
+    <div class="zones wrap" id="zones">
+      <p class="zones-kop s">Bel de ijskar van jouw zone</p>
+      <ul class="zone-lijst" role="list">
+        <li class="zone-groen"><a href="tel:+32485308207" aria-label="Bel de ijskar van zone groen (Stekene centrum, Hellestraat): 0485 30 82 07"><span class="zone-plaatsen">Stekene centrum, Hellestraat</span><span class="zone-nr">0485 30 82 07</span></a></li>
+        <li class="zone-blauw"><a href="tel:+32498938891" aria-label="Bel de ijskar van zone blauw (Kemzeke, Sint-Pauwels, De Klinge, Meerdonk): 0498 93 88 91"><span class="zone-plaatsen">Kemzeke, Sint-Pauwels, De Klinge, Meerdonk</span><span class="zone-nr">0498 93 88 91</span></a></li>
+        <li class="zone-oranje"><a href="tel:+32498938890" aria-label="Bel de ijskar van zone oranje (Groot Hulst): 0498 93 88 90"><span class="zone-plaatsen">Groot Hulst</span><span class="zone-nr">0498 93 88 90</span></a></li>
+        <li class="zone-rood"><a href="tel:+32485307981" aria-label="Bel de ijskar van zone rood (Puivelde, Belsele, Sinaai): 0485 30 79 81"><span class="zone-plaatsen">Puivelde, Belsele, Sinaai</span><span class="zone-nr">0485 30 79 81</span></a></li>
+        <li class="zone-geel"><a href="tel:+32485307714" aria-label="Bel de ijskar van zone geel (Eksaarde, Moerbeke, Klein-Sinaai): 0485 30 77 14"><span class="zone-plaatsen">Eksaarde, Moerbeke, Klein-Sinaai</span><span class="zone-nr">0485 30 77 14</span></a></li>
+        <li class="zone-paars"><a href="tel:+32485307677" aria-label="Bel de ijskar van zone paars (Sint-Gillis-Waas centrum, Verrebroek, Nieuw-Namen, Kieldrecht): 0485 30 76 77"><span class="zone-plaatsen">Sint-Gillis-Waas centrum, Verrebroek, Nieuw-Namen, Kieldrecht</span><span class="zone-nr">0485 30 76 77</span></a></li>
+      </ul>
+      <p class="s zone-let">Verder dan 2 km, of op een feest of evenement? Dan kan de ijskar niet altijd terugkeren.</p>
     </div>
   </section>
 
@@ -432,7 +399,7 @@
       </div>
       <div>
         <p class="s label">Openingsuren</p>
-        <p class="s">Wo-vr 10-12u en 13u30-18u<br>Za 10-17u<br>Automaat 24/7</p>
+        <p class="s">Wo-vr <span class="nw">10-12u</span> en <span class="nw">13u30-18u</span><br>Za 10-17u<br>Automaat 24/7</p>
       </div>
       <div>
         <p class="s label">Contact</p>

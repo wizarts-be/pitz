@@ -15,6 +15,20 @@
   // Buiten het seizoen (oktober t/m februari, zie PITZ.seizoen in site.js) een kaartje met alternatieven.
   const seizoen = document.getElementById('kaart-seizoen');
   if (seizoen && window.PITZ && !PITZ.seizoen) seizoen.hidden = false;
+  // Op touch: kaart pas bewegen na een tik, anders blijft je duim erin hangen tijdens het scrollen.
+  if (matchMedia('(pointer: coarse)').matches) {
+    const lock = document.createElement('button');
+    lock.type = 'button';
+    lock.className = 'kaart-lock';
+    lock.innerHTML = '<span>Tik om de kaart te bewegen</span>';
+    const zet = () => { if (!lock.isConnected) wrap.insertBefore(lock, wrap.querySelector('.kaart-seizoen')); };
+    lock.addEventListener('click', () => lock.remove());
+    zet();
+    // weer vergrendelen zodra de kaart uit beeld is
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { if (!e.isIntersecting) zet(); }).observe(wrap);
+    }
+  }
   const BASE = 'https://map-pitz-ijs.vercel.app/';
   let loaded = false;
 
