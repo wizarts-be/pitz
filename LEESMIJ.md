@@ -1,5 +1,9 @@
 # PITZ - website (one-pager)
 
+> **Branch `logo-v1-ijsje`: bewaarde versie met het OUDE logo (v1: ijsje + woordmerk PITZ).**
+> Zo stond de site op 9 december 2026, vlak voor de overstap naar het nieuwe ronde logo (v2).
+> Op `main` wordt dit logo niet meer gebruikt. Deze branch dient enkel om naar terug te kunnen.
+
 Statische site (HTML/CSS/JS). Vertrokken van het ontwerp in `../PITZ-huisstijl/website/`,
 herwerkt tot één pagina. Alles volgt 100% de huisstijlgids (`../PITZ-huisstijl/design-system/`):
 geen zwart of donkere vlakken, Archivo zoals in de gids, enkel rode en crème knoppen.
