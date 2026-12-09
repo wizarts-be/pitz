@@ -91,8 +91,11 @@ Ontwerpvoorstellen: `voorstellen/zones.html` (gekozen: C2).
 
 ## Logo
 Sinds 9 december 2026 gebruikt de site logo v2 (rond, "PITZ ambachtelijk roomijs").
-- `assets/logo/v2/`: `pitz_black_v2.svg` en `pitz_white_v2.svg` (aangeleverd), plus in de huisstijlkleuren
-  `pitz_rood_v2.svg` (#C8221F) en `pitz_creme_v2.svg` (#F6F1EA), en favicons (`favicon-v2.svg`, `-32.png`, `-180.png`).
-- Gebruik: nav (crème op de foto, rood op de crème balk), hero (crème linksonder op de foto), footer (rood rechtsonder).
+`assets/logo/v2/` heeft twee lijndiktes, elk in zwart, wit, rood (#C8221F) en crème (#F6F1EA):
+- `thin-lines/pitz_<kleur>_v2_thin.svg`: dunne lijnen. Zwart en wit aangeleverd, rood en crème afgeleid.
+- `thick-lines/pitz_<kleur>_v2_thick.svg`: dikke lijnen, met stipjes in het bolletje. Zwart en wit aangeleverd, rood en crème afgeleid.
+- `favicon/`: dikke versie, rood op crème (`favicon-v2.svg`, `-32.png`, `-180.png`).
+Gebruik: dik in de nav (crème op de foto, rood op de crème balk) en als favicon, want klein leest dik beter.
+Dun en groot in de hero (crème linksonder op de foto) en de footer (rood rechtsonder).
 - `assets/logo/v1/`: het vorige logo (ijsje + woordmerk PITZ), wordt niet meer gebruikt.
 - De volledige site met het oude logo staat op de branch `logo-v1-ijsje`.
