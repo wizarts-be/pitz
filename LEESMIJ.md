@@ -88,3 +88,11 @@ elementen van het andere seizoen weg (`data-seizoen`) en zet de secties in de ju
 (kleurzones groen, blauw, oranje, rood, geel, paars). Elke tegel = belknop. Kleur als zachte tint + bol in die kleur.
 Na te vragen: nummers nog actueel? Groot Hulst (NL) erbij? 03 789 28 38 is voor feesten.
 Ontwerpvoorstellen: `voorstellen/zones.html` (gekozen: C2).
+
+## Logo
+Sinds 9 december 2026 gebruikt de site logo v2 (rond, "PITZ ambachtelijk roomijs").
+- `assets/logo/v2/`: `pitz_black_v2.svg` en `pitz_white_v2.svg` (aangeleverd), plus in de huisstijlkleuren
+  `pitz_rood_v2.svg` (#C8221F) en `pitz_creme_v2.svg` (#F6F1EA), en favicons (`favicon-v2.svg`, `-32.png`, `-180.png`).
+- Gebruik: nav (crème op de foto, rood op de crème balk), hero (crème linksonder op de foto), footer (rood rechtsonder).
+- `assets/logo/v1/`: het vorige logo (ijsje + woordmerk PITZ), wordt niet meer gebruikt.
+- De volledige site met het oude logo staat op de branch `logo-v1-ijsje`.
