@@ -11,6 +11,9 @@ html.winter [data-seizoen="zomer"] { display: none !important; }
 html.winter .hero-pic .cover { object-position: 50% 15%; }
 /* het crème woordmerk is gemaakt voor de donkere zomerfoto; op een lichte winterfoto valt het weg */
 html.winter .hero-pic .pic-word { display: none; }
+/* de winterfoto is licht: wit navlogo valt weg, dus ook boven de foto het rode logo */
+html.winter .nav .logo-c { opacity: 0; }
+html.winter .nav .logo-r { opacity: 1; }
 
 /* winter: ijstaarten links tekst, rechts foto (zelfde opbouw als feest) */
 .taart { background: var(--pitz-creme); }
