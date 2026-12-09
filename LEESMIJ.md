@@ -95,6 +95,6 @@ Sinds 9 december 2026 gebruikt de site het ronde logo (v2). Alles staat plat in 
   (met "ambachtelijk roomijs"): aangeleverd. Daarvan afgeleid: `pitz-rood(-slogan).svg` (#C8221F) en `pitz-creme(-slogan).svg` (#F6F1EA).
 - `favicon.svg`, `favicon-32.png`, `favicon-180.png`: logo zonder slogan, rood op crème.
 - Gebruik: zonder slogan in de nav (crème op de foto, rood op de crème balk) en als favicon;
-  met slogan groot in de hero (crème op de foto) en de footer (rood).
+  ook zonder slogan groot in de hero (crème op de foto); met slogan enkel in de footer (rood).
 - `assets/logo/draft/`: oudere versies (v1 = ijsje + woordmerk, v2 = eerste ronde varianten). Niet gebruikt op de site.
 - De volledige site met het oude logo (v1) staat op de branch `logo-v1-ijsje`.
