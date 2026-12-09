@@ -90,12 +90,11 @@ Na te vragen: nummers nog actueel? Groot Hulst (NL) erbij? 03 789 28 38 is voor 
 Ontwerpvoorstellen: `voorstellen/zones.html` (gekozen: C2).
 
 ## Logo
-Sinds 9 december 2026 gebruikt de site logo v2 (rond, "PITZ ambachtelijk roomijs").
-`assets/logo/v2/` heeft twee lijndiktes, elk in zwart, wit, rood (#C8221F) en crème (#F6F1EA):
-- `thin-lines/pitz_<kleur>_v2_thin.svg`: dunne lijnen. Zwart en wit aangeleverd, rood en crème afgeleid.
-- `thick-lines/pitz_<kleur>_v2_thick.svg`: dikke lijnen, met stipjes in het bolletje. Zwart en wit aangeleverd, rood en crème afgeleid.
-- `favicon/`: dikke versie, rood op crème (`favicon-v2.svg`, `-32.png`, `-180.png`).
-Gebruik op de site: overal de dikke versie. Nav (crème op de foto, rood op de crème balk), hero (crème linksonder
-op de foto), footer (rood rechtsonder) en favicon. De dunne versie staat klaar maar wordt nu niet gebruikt.
-- `assets/logo/v1/`: het vorige logo (ijsje + woordmerk PITZ), wordt niet meer gebruikt.
-- De volledige site met het oude logo staat op de branch `logo-v1-ijsje`.
+Sinds 9 december 2026 gebruikt de site het ronde logo (v2). Alles staat plat in `assets/logo/`:
+- `pitz-back.svg` / `pitz-white.svg` (zwart en wit, zonder slogan) en `pitz-back-slogan.svg` / `pitz-white-slogan.svg`
+  (met "ambachtelijk roomijs"): aangeleverd. Daarvan afgeleid: `pitz-rood(-slogan).svg` (#C8221F) en `pitz-creme(-slogan).svg` (#F6F1EA).
+- `favicon.svg`, `favicon-32.png`, `favicon-180.png`: logo zonder slogan, rood op crème.
+- Gebruik: zonder slogan in de nav (crème op de foto, rood op de crème balk) en als favicon;
+  met slogan groot in de hero (crème op de foto) en de footer (rood).
+- `assets/logo/draft/`: oudere versies (v1 = ijsje + woordmerk, v2 = eerste ronde varianten). Niet gebruikt op de site.
+- De volledige site met het oude logo (v1) staat op de branch `logo-v1-ijsje`.
