@@ -90,11 +90,9 @@ Na te vragen: nummers nog actueel? Groot Hulst (NL) erbij? 03 789 28 38 is voor 
 Ontwerpvoorstellen: `voorstellen/zones.html` (gekozen: C2).
 
 ## Logo
-Sinds 9 december 2026 gebruikt de site het ronde logo (v2). Alles staat plat in `assets/logo/`:
-- `pitz-back.svg` / `pitz-white.svg` (zwart en wit, zonder slogan) en `pitz-back-slogan.svg` / `pitz-white-slogan.svg`
-  (met "ambachtelijk roomijs"): aangeleverd. Daarvan afgeleid: `pitz-rood(-slogan).svg` (#C8221F) en `pitz-creme(-slogan).svg` (#F6F1EA).
-- `favicon.svg`, `favicon-32.png`, `favicon-180.png`: logo zonder slogan, rood op crème.
-- Gebruik: zonder slogan in de nav (crème op de foto, rood op de crème balk) en als favicon;
-  ook zonder slogan groot in de hero (crème op de foto); met slogan enkel in de footer (rood).
+Sinds 9 december 2026 gebruikt de site enkel de aangeleverde logo's in `assets/logo/`:
+- `logo-rood.svg`, `logo-wit.svg`, `logo-zwart.svg`: zonder baseline. Enkel deze worden gebruikt.
+- `logo-baseline.svg` (met baseline): NIET gebruiken.
+- Gebruik: wit op de foto (nav en hero), rood op de crème balk, in de footer en als favicon.
 - `assets/logo/draft/`: oudere versies (v1 = ijsje + woordmerk, v2 = eerste ronde varianten). Niet gebruikt op de site.
 - De volledige site met het oude logo (v1) staat op de branch `logo-v1-ijsje`.
