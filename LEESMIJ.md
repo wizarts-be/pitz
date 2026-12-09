@@ -95,7 +95,7 @@ Sinds 9 december 2026 gebruikt de site logo v2 (rond, "PITZ ambachtelijk roomijs
 - `thin-lines/pitz_<kleur>_v2_thin.svg`: dunne lijnen. Zwart en wit aangeleverd, rood en crème afgeleid.
 - `thick-lines/pitz_<kleur>_v2_thick.svg`: dikke lijnen, met stipjes in het bolletje. Zwart en wit aangeleverd, rood en crème afgeleid.
 - `favicon/`: dikke versie, rood op crème (`favicon-v2.svg`, `-32.png`, `-180.png`).
-Gebruik: dik in de nav (crème op de foto, rood op de crème balk) en als favicon, want klein leest dik beter.
-Dun en groot in de hero (crème linksonder op de foto) en de footer (rood rechtsonder).
+Gebruik op de site: overal de dikke versie. Nav (crème op de foto, rood op de crème balk), hero (crème linksonder
+op de foto), footer (rood rechtsonder) en favicon. De dunne versie staat klaar maar wordt nu niet gebruikt.
 - `assets/logo/v1/`: het vorige logo (ijsje + woordmerk PITZ), wordt niet meer gebruikt.
 - De volledige site met het oude logo staat op de branch `logo-v1-ijsje`.
